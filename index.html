@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#a855f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HOLTZ Store">
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;HOLTZ Store&quot;,&quot;short_name&quot;:&quot;HOLTZ&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#07070d&quot;,&quot;theme_color&quot;:&quot;#a855f7&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23a855f7'/><text y='.9em' font-size='80' x='10'>🎮</text></svg>&quot;,&quot;sizes&quot;:&quot;any&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}">
+<title>HOLTZ Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070d;--bg2:#0f0f18;--bg3:#181824;--bg4:#202030;--bg5:#28283c;
+  --gold:#a855f7;--gold2:#7c3aed;
+  --glow:rgba(168,85,247,.2);--glow2:rgba(124,58,237,.15);
+  --text:#f0eeff;--text2:#9090b8;--text3:#505068;
+  --border:rgba(255,255,255,.07);--bord2:rgba(168,85,247,.3);
+  --ok:#00d4aa;--err:#ff4060;--info:#6c8ef7;
+  --r:14px;--rs:10px;--rx:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);height:100%;max-width:480px;margin:0 auto;overflow:hidden;position:relative;}
+body.rtl{direction:rtl;}
+
+/* PAGES */
+.page{display:none;flex-direction:column;height:100%;position:relative;z-index:1;overflow:hidden;}
+.page.active{display:flex;}
+
+/* WELCOME */
+#pg-welcome{overflow-y:auto;background:radial-gradient(ellipse at 50% -10%,rgba(168,85,247,.13),transparent 60%),var(--bg);}
+.w-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:32px 28px;text-align:center;}
+.w-orb{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:54px;margin-bottom:20px;box-shadow:0 0 60px var(--glow),0 0 120px var(--glow2);flex-shrink:0;}
+.w-title{font-family:'Rajdhani',sans-serif;font-size:38px;font-weight:700;letter-spacing:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+.w-sub{color:var(--text2);font-size:14px;margin-bottom:10px;line-height:1.6;}
+.w-tags{display:flex;gap:8px;justify-content:center;margin-bottom:32px;flex-wrap:wrap;}
+.w-tag{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;background:rgba(168,85,247,.1);color:var(--gold);border:1px solid rgba(168,85,247,.2);}
+.w-btns{width:100%;display:flex;flex-direction:column;gap:12px;margin-bottom:14px;}
+.w-lang{background:transparent;border:1px solid var(--bord2);color:var(--gold);padding:7px 20px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;margin-top:6px;transition:background .2s;}
+.w-lang:active{background:rgba(168,85,247,.1);}
+
+/* AUTH */
+#pg-login,#pg-signup{background:radial-gradient(ellipse at 80% 0%,rgba(168,85,247,.07),transparent 50%),var(--bg);}
+.auth-scroll{overflow-y:auto;padding:28px 20px 60px;flex:1;}
+.auth-hd{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.back-btn{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+body.rtl .back-btn{transform:scaleX(-1);}
+.back-btn:active{background:var(--bg4);}
+.auth-title{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;}
+.fg{margin-bottom:14px;}
+.fg label{display:block;font-size:11px;color:var(--text2);margin-bottom:5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
+.fi{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);padding:13px 16px;color:var(--text);font-size:15px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s,background .2s;}
+.fi:focus{border-color:var(--gold);background:var(--bg4);}
+.fi::placeholder{color:var(--text3);}
+.fi.ferr{border-color:var(--err);}
+.fi.fok{border-color:var(--ok);}
+.fmsg{font-size:11px;margin-top:4px;font-weight:600;display:none;}
+.fmsg.show{display:block;}
+.fmsg.err{color:var(--err);}
+.fmsg.ok{color:var(--ok);}
+.auth-foot{text-align:center;margin-top:14px;font-size:13px;color:var(--text2);}
+.lnk{color:var(--gold);font-weight:700;cursor:pointer;}
+
+/* BUTTONS */
+.btn{width:100%;padding:14px;border-radius:var(--rs);font-size:15px;font-weight:700;cursor:pointer;border:none;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Nunito',sans-serif;position:relative;overflow:hidden;text-decoration:none;}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .15s;}
+.btn:active::after{background:rgba(255,255,255,.1);}
+.btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 4px 18px rgba(168,85,247,.35);}
+.btn-gold:active{transform:scale(.98);}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border);}
+.btn-outline{background:transparent;border:1.5px solid var(--gold);color:var(--gold);}
+.btn-ok{background:var(--ok);color:#000;}
+.btn-wa{background:#25d366;color:#fff;}
+.btn-danger{background:rgba(255,64,96,.14);color:var(--err);border:1px solid rgba(255,64,96,.3);}
+.btn-sm{padding:8px 14px;font-size:13px;width:auto;border-radius:var(--rx);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* APP SHELL */
+#pg-app{display:none;flex-direction:column;height:100%;overflow:hidden;z-index:1;position:relative;}
+#pg-app.active{display:flex;}
+.topbar{flex-shrink:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.t-left{display:flex;align-items:center;gap:8px;}
+.t-logo{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;letter-spacing:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.adm-badge{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.8px;font-family:'Rajdhani',sans-serif;display:none;}
+.t-right{display:flex;align-items:center;gap:7px;}
+.upill{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:3px 10px 3px 3px;}
+.uav{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;font-family:'Rajdhani',sans-serif;}
+.unm{font-size:12px;font-weight:700;max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.icobtn{width:34px;height:34px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.icobtn:active{background:var(--bg4);}
+.app-body{flex:1;min-height:0;overflow:hidden;position:relative;}
+.tab{display:none;position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:0 0 140px;flex-direction:column;}
+.tab.on{display:flex;}
+.tab::-webkit-scrollbar{width:3px;}
+.tab::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px;}
+.tab-pad{padding:14px;}
+.bnav{flex-shrink:0;background:var(--bg2);border-top:1px solid var(--border);display:flex;}
+.ni{flex:1;padding:9px 4px 8px;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--text3);font-size:10px;font-weight:700;font-family:'Nunito',sans-serif;position:relative;transition:color .2s;}
+.ni.on{color:var(--gold);}
+.ni::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:0 0 3px 3px;transition:width .22s;}
+.ni.on::after{width:34px;}
+.nicon{font-size:19px;line-height:1;}
+
+/* DASHBOARD */
+.dash-banner{background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(124,58,237,.07));border:1px solid var(--bord2);border-radius:var(--r);padding:16px;margin:14px 14px 0;flex-shrink:0;position:relative;overflow:hidden;}
+.dash-banner::before{content:'🎮';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;opacity:.13;}
+body.rtl .dash-banner::before{right:auto;left:14px;}
+.dash-banner-ttl{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;color:var(--gold);margin-bottom:4px;}
+.dash-banner-txt{font-size:12px;color:var(--text2);line-height:1.6;}
+.dash-stats{display:flex;gap:8px;margin:10px 14px 0;flex-shrink:0;}
+.dstat{flex:1;background:var(--bg3);border-radius:var(--rs);padding:10px 8px;text-align:center;border:1px solid var(--border);}
+.dstat-num{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--gold);}
+.dstat-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:1px;}
+.sec-hd{padding:14px 14px 0;flex-shrink:0;}
+.sec-ttl{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;letter-spacing:.4px;margin-bottom:2px;}
+.sec-sub{font-size:12px;color:var(--text2);margin-bottom:10px;}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px;}
+.bcard{background:var(--bg3);border-radius:var(--r);border:2px solid transparent;transition:all .22s;text-align:center;position:relative;overflow:hidden;}
+.bcard::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(168,85,247,.1),transparent 65%);opacity:0;transition:opacity .2s;}
+.bcard.sel{border-color:var(--gold);background:var(--bg4);}
+.bcard.sel::before{opacity:1;}
+.hot-tag{position:absolute;top:0;left:0;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:0 0 var(--rx) 0;font-family:'Rajdhani',sans-serif;}
+body.rtl .hot-tag{left:auto;right:0;border-radius:0 0 0 var(--rx);}
+.bchk{position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700;opacity:0;transform:scale(.4);transition:all .2s;}
+body.rtl .bchk{right:auto;left:7px;}
+.bcard.sel .bchk{opacity:1;transform:scale(1);}
+.bcard-body{padding:16px 10px 10px;}
+.buc{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--gold);line-height:1;}
+.buc-lbl{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin:2px 0 4px;}
+.bprice{font-size:15px;font-weight:700;margin-bottom:1px;}
+.bprice-sub{font-size:10px;color:var(--text2);margin-bottom:6px;}
+.bdesc{font-size:10px;color:var(--text3);line-height:1.45;margin-bottom:8px;min-height:24px;}
+.bsel-btn{width:100%;padding:7px 0;border-radius:var(--rx);font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Nunito',sans-serif;transition:all .18s;background:var(--bg5);color:var(--text2);pointer-events:none;}
+.bcard.sel .bsel-btn{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#fff;}
+.bcard:active{transform:scale(.98);}
+
+/* CART BAR */
+.cart-bar{position:fixed;bottom:62px;left:50%;transform:translateX(-50%) translateY(130px);max-width:480px;width:calc(100% - 28px);background:var(--bg2);border:1.5px solid var(--bord2);border-radius:var(--r);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;z-index:200;transition:transform .32s cubic-bezier(.34,1.56,.64,1);box-shadow:0 -4px 30px rgba(0,0,0,.5);}
+.cart-bar.show{transform:translateX(-50%) translateY(0);}
+.cart-info{display:flex;flex-direction:column;gap:1px;}
+.cart-uc{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:var(--gold);}
+.cart-price{font-size:12px;color:var(--text2);}
+.cart-go{padding:9px 18px;border-radius:var(--rs);background:linear-gradient(90deg,var(--gold),var(--gold2));color:#fff;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Nunito',sans-serif;white-space:nowrap;transition:transform .15s;}
+.cart-go:active{transform:scale(.96);}
+
+/* SHOP */
+.shop-pad{padding:14px;}
+.sumcard{background:var(--bg3);border-radius:var(--r);padding:14px;border:1px solid var(--border);margin-bottom:14px;}
+.sum-ttl{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);}
+.srow:last-child{border-bottom:none;}
+.slbl{font-size:13px;color:var(--text2);}
+.sval{font-size:13px;font-weight:700;}
+.sval.big{font-family:'Rajdhani',sans-serif;font-size:20px;color:var(--gold);}
+.slabel{font-size:11px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.pay-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.paybtn{flex:1;min-width:96px;padding:10px 6px;border-radius:var(--rs);background:var(--bg3);border:2px solid var(--border);color:var(--text2);font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:all .18s;font-family:'Nunito',sans-serif;}
+.paybtn.on{border-color:var(--gold);color:var(--gold);background:rgba(168,85,247,.07);}
+.paybtn:active{transform:scale(.97);}
+.payinst{background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.2);border-radius:var(--rs);padding:13px;margin-bottom:14px;display:none;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.pi-lbl{font-size:11px;color:var(--text2);margin-bottom:3px;}
+.pi-num{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.pi-via{font-size:11px;color:var(--text3);margin-top:3px;}
+.upzone{border:2px dashed rgba(255,255,255,.15);border-radius:var(--r);padding:22px 14px;text-align:center;cursor:pointer;transition:all .2s;position:relative;margin-bottom:14px;-webkit-tap-highlight-color:transparent;}
+.upzone.done{border-color:var(--ok);border-style:solid;background:rgba(0,212,170,.03);}
+.upzone-icon{font-size:32px;margin-bottom:4px;transition:transform .2s;pointer-events:none;}
+.upzone:active .upzone-icon{transform:scale(.9);}
+.upzone-txt{font-size:13px;color:var(--text2);pointer-events:none;}
+#ss-inp{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:10;}
+#ss-prev{max-width:100%;max-height:160px;border-radius:8px;margin-top:8px;display:none;border:1px solid var(--border);pointer-events:none;}
+.note-area{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);padding:12px 14px;color:var(--text);font-size:14px;font-family:'Nunito',sans-serif;outline:none;resize:none;transition:border-color .2s;min-height:76px;}
+.note-area:focus{border-color:var(--gold);background:var(--bg4);}
+.note-area::placeholder{color:var(--text3);}
+
+/* ORDERS */
+.frow{display:flex;gap:7px;overflow-x:auto;flex-shrink:0;padding-bottom:2px;margin-bottom:12px;}
+.frow::-webkit-scrollbar{display:none;}
+.ftag{padding:6px 14px;border-radius:20px;background:var(--bg3);border:1.5px solid var(--border);color:var(--text2);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:'Nunito',sans-serif;flex-shrink:0;transition:all .18s;}
+.ftag.on{background:var(--gold);color:#fff;border-color:var(--gold);}
+.ocard{background:var(--bg3);border-radius:var(--r);padding:13px;margin-bottom:9px;border:1px solid var(--border);}
+.ocard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.obund{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:var(--gold);}
+.onum{font-size:10px;color:var(--text3);font-family:'Rajdhani',sans-serif;letter-spacing:.4px;margin-top:1px;}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.b-pending{background:rgba(108,142,247,.12);color:var(--info);}
+.b-received{background:rgba(168,85,247,.12);color:var(--gold);}
+.b-completed{background:rgba(0,212,170,.12);color:var(--ok);}
+.b-cancelled{background:rgba(255,64,96,.12);color:var(--err);}
+
+/* PW EYE */
+.pw-wrap{position:relative;}
+.pw-wrap .fi{padding-right:44px;}
+body.rtl .pw-wrap .fi{padding-right:16px;padding-left:44px;}
+.pw-eye{position:absolute;top:50%;right:14px;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:17px;padding:4px;line-height:1;}
+body.rtl .pw-eye{right:auto;left:14px;}
+.pw-eye:active{color:var(--gold);}
+
+/* CANCEL MODAL */
+.cancel-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:950;align-items:flex-end;justify-content:center;}
+.cancel-overlay.on{display:flex;animation:fadeIn .2s ease;}
+.cancel-sheet{background:var(--bg2);border-radius:22px 22px 0 0;padding:18px 18px 32px;width:100%;max-width:480px;}
+.cancel-ttl{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;margin-bottom:4px;color:var(--err);}
+.cancel-sub{font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5;}
+.noref-box{display:flex;align-items:flex-start;gap:10px;background:rgba(255,64,96,.07);border:1px solid rgba(255,64,96,.2);border-radius:8px;padding:11px;margin-bottom:14px;cursor:pointer;}
+.noref-chk{width:20px;height:20px;border-radius:4px;border:2px solid var(--err);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px;font-size:13px;color:transparent;}
+.noref-chk.on{background:var(--err);color:#fff;}
+.noref-txt{font-size:12px;color:var(--text2);line-height:1.5;}
+.cancel-btns{display:flex;gap:8px;margin-top:4px;}
+.odet{font-size:12px;color:var(--text2);margin-bottom:2px;display:flex;align-items:center;gap:5px;}
+.onote{background:rgba(168,85,247,.05);border-radius:6px;padding:7px 10px;font-size:12px;color:var(--text2);margin-top:6px;border-left:3px solid var(--bord2);line-height:1.45;}
+body.rtl .onote{border-left:none;border-right:3px solid var(--bord2);}
+
+/* POWER TAB - SQL TERMINAL */
+.term-box{background:#0a0a12;border-radius:var(--r);border:1px solid rgba(168,85,247,.3);overflow:hidden;}
+.term-topbar{background:#111120;padding:8px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(168,85,247,.2);}
+.term-dot{width:10px;height:10px;border-radius:50%;}
+.term-title{font-size:11px;color:var(--text3);font-family:'Rajdhani',sans-serif;letter-spacing:1px;text-transform:uppercase;flex:1;text-align:center;}
+.term-output{padding:12px;min-height:100px;max-height:200px;overflow-y:auto;font-family:monospace;font-size:11.5px;line-height:1.65;}
+.term-output::-webkit-scrollbar{width:3px;}
+.term-output::-webkit-scrollbar-thumb{background:var(--bg5);}
+.term-line-cmd{color:#a78bfa;margin-bottom:2px;word-break:break-all;}
+.term-line-cmd::before{content:'▶ ';color:var(--gold);font-size:10px;}
+.term-line-ok{color:#00d4aa;}
+.term-line-err{color:#ff4060;}
+.term-line-info{color:#505068;}
+.term-line-row{color:#e0e0f0;white-space:pre-wrap;word-break:break-all;font-size:11px;}
+.term-inp-area{width:100%;background:#0d0d1a;border:none;border-top:1px solid rgba(168,85,247,.2);outline:none;color:#e0e0f0;font-family:monospace;font-size:13px;padding:10px 12px;resize:vertical;min-height:80px;line-height:1.5;}
+.term-inp-area::placeholder{color:#2a2a3a;}
+.term-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.term-preset{padding:5px 10px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:var(--rx);color:var(--gold);font-size:11px;font-weight:700;cursor:pointer;font-family:monospace;transition:all .15s;white-space:nowrap;}
+.term-preset:active{background:rgba(168,85,247,.2);}
+
+/* POWER TAB */
+.pw-card{background:var(--bg3);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--border);}
+.pw-card-hd{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.pw-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.pw-row:last-of-type{border-bottom:none;}
+.pw-lbl{font-size:13px;color:var(--text2);}
+.pw-val{font-size:13px;font-weight:700;color:var(--gold);}
+.pw-mini-lbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;font-weight:700;}
+.pw-fi{padding:10px 12px;font-size:13px;}
+.pw-bundle-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);}
+.pw-bundle-row:last-child{border-bottom:none;}
+.pw-bundle-uc{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--gold);min-width:60px;}
+.pw-bundle-inp{background:var(--bg4);border:1.5px solid var(--border);border-radius:var(--rx);padding:6px 10px;color:var(--text);font-size:13px;font-family:'Nunito',sans-serif;outline:none;width:110px;text-align:right;}
+.pw-bundle-inp:focus{border-color:var(--gold);}
+.pw-user-row{background:var(--bg4);border-radius:var(--rs);padding:11px 12px;margin-bottom:7px;border:1px solid var(--border);}
+.pw-user-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.pw-user-name{font-weight:700;font-size:14px;}
+.pw-user-det{font-size:11px;color:var(--text2);line-height:1.6;}
+.pw-user-acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.pw-stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.pw-stat-row:last-child{border-bottom:none;}
+.pw-stat-lbl{font-size:13px;color:var(--text2);}
+.pw-stat-num{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:var(--gold);}
+
+/* ADMIN SEARCH */
+.adm-search{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);padding:11px 14px 11px 38px;color:var(--text);font-size:14px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s;margin-bottom:12px;}
+.adm-search:focus{border-color:var(--gold);}
+.adm-search::placeholder{color:var(--text3);}
+.adm-search-wrap{position:relative;margin-bottom:0;}
+.adm-search-wrap::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none;}
+body.rtl .adm-search-wrap::before{left:auto;right:12px;}
+body.rtl .adm-search{padding:11px 38px 11px 14px;}
+
+/* PROMO PANEL */
+.promo-panel{background:var(--bg3);border-radius:var(--r);padding:14px;margin-bottom:12px;border:1px solid var(--border);}
+.promo-panel-ttl{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.promo-stat{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.promo-stat:last-child{border-bottom:none;}
+.promo-stat-lbl{color:var(--text2);}
+.promo-stat-val{font-weight:700;color:var(--gold);}
+.promo-toggle{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.promo-toggle-lbl{flex:1;font-size:14px;font-weight:600;}
+.toggle-sw{width:44px;height:24px;border-radius:12px;background:var(--bg5);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.toggle-sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;}
+.toggle-sw.on{background:var(--gold);}
+.toggle-sw.on::after{transform:translateX(20px);}
+.promo-edit-row{display:flex;gap:8px;align-items:flex-end;margin-top:10px;}
+
+/* CONFIRM DIALOG */
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:960;align-items:center;justify-content:center;padding:20px;}
+.confirm-overlay.on{display:flex;animation:fadeIn .2s ease;}
+.confirm-box{background:var(--bg2);border-radius:var(--r);padding:22px;width:100%;max-width:360px;border:1px solid var(--border);max-height:85vh;display:flex;flex-direction:column;}
+.confirm-ico{font-size:36px;text-align:center;margin-bottom:10px;flex-shrink:0;}
+.confirm-ttl{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;margin-bottom:6px;text-align:center;flex-shrink:0;}
+.confirm-msg{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:18px;overflow-y:auto;flex:1;text-align:left;}
+.confirm-msg:not(:has(input)):not(:has(div)){text-align:center;}
+.confirm-btns{display:flex;gap:8px;flex-shrink:0;}
+
+/* AUTO REFRESH INDICATOR */
+.ord-refresh-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.ord-auto-lbl{font-size:11px;color:var(--text3);}
+/* ADMIN */
+.acard{background:var(--bg3);border-radius:var(--r);padding:13px;margin-bottom:12px;border:1px solid var(--border);}
+.acard.new-ord{border-color:rgba(108,142,247,.45);}
+.acard-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.acard-hl{display:flex;flex-direction:column;gap:2px;}
+.af{font-size:13px;margin-bottom:4px;}
+.af em{color:var(--text2);font-style:normal;}
+.ass{width:100%;max-height:170px;object-fit:cover;border-radius:8px;margin:8px 0;cursor:pointer;border:1px solid var(--border);display:block;transition:opacity .15s;}
+.ass:active{opacity:.75;}
+.anote{background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.15);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2);margin:6px 0;border-left:3px solid var(--gold);line-height:1.45;}
+body.rtl .anote{border-left:none;border-right:3px solid var(--gold);}
+.aacts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;}
+
+/* SETTINGS */
+.scard{background:var(--bg3);border-radius:var(--r);padding:16px;margin-bottom:10px;border:1px solid var(--border);}
+.scard-ttl{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--text2);text-transform:uppercase;margin-bottom:12px;}
+.sitem{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .15s;}
+.sitem:active{opacity:.65;}
+.sitem:last-child{border-bottom:none;}
+.sitem-lbl{font-size:14px;font-weight:600;}
+.sitem-val{font-size:13px;color:var(--text2);}
+.arr{color:var(--text3);font-size:18px;}
+.ver{font-size:11px;color:var(--text3);text-align:center;margin-top:10px;padding-bottom:4px;}
+
+/* TUTORIAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:900;align-items:flex-end;justify-content:center;}
+.overlay.on{display:flex;animation:fadeIn .2s ease;}
+.sheet{background:var(--bg2);border-radius:22px 22px 0 0;padding:18px 18px 32px;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;}
+.sheet::-webkit-scrollbar{width:3px;}
+.sheet::-webkit-scrollbar-thumb{background:var(--bg5);}
+.handle{width:34px;height:3px;background:var(--bg5);border-radius:2px;margin:0 auto 16px;}
+.sttl{font-family:'Rajdhani',sans-serif;font-size:21px;font-weight:700;margin-bottom:14px;}
+.tstep{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.tnum{width:24px;height:24px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;font-family:'Rajdhani',sans-serif;}
+.ttxt{font-size:13px;color:var(--text2);line-height:1.55;padding-top:3px;}
+.twarn{background:rgba(255,64,96,.08);border:1px solid rgba(255,64,96,.25);border-radius:8px;padding:12px;font-size:13px;font-weight:700;color:#ff6080;text-align:center;margin:12px 0;}
+.tpay{background:var(--bg);border-radius:8px;padding:11px;margin-bottom:14px;border:1px solid var(--border);}
+.tpay div{font-size:13px;color:var(--text2);line-height:1.9;}
+.tpay b{color:var(--gold);}
+
+/* IMAGE VIEWER */
+#imgview{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;align-items:center;justify-content:center;}
+#imgview.on{display:flex;animation:fadeIn .2s ease;}
+#imgview img{max-width:96%;max-height:92vh;border-radius:8px;}
+#imgclose{position:absolute;top:16px;right:16px;background:var(--bg3);border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* MISC */
+.empty{text-align:center;padding:40px 20px;color:var(--text3);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;}
+.empty-ico{font-size:48px;margin-bottom:10px;opacity:.4;}
+.empty p{font-size:14px;line-height:1.6;}
+#loader{display:none;position:fixed;inset:0;background:rgba(7,7,13,.88);z-index:9000;align-items:center;justify-content:center;flex-direction:column;gap:14px;backdrop-filter:blur(4px);}
+#loader.on{display:flex;}
+.spin{width:48px;height:48px;border:3px solid rgba(168,85,247,.12);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-txt{font-size:13px;color:var(--text2);font-weight:600;}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--bg4);color:var(--text);padding:10px 22px;border-radius:24px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;max-width:88%;text-align:center;border:1px solid var(--border);font-family:'Nunito',sans-serif;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.ok{border-color:var(--ok);color:var(--ok);}
+#toast.err{border-color:var(--err);color:var(--err);}
+#toast.info{border-color:var(--gold);color:var(--gold);}
+</style>
+<body>
+
+<div id="loader"><div class="spin"></div><div class="load-txt" id="load-msg">Loading...</div></div>
+<div id="toast"></div>
+<div id="imgview"><button id="imgclose" onclick="closeImg()">✕</button><img id="imgfull" src="" alt=""></div>
+
+<!-- TUTORIAL -->
+<div class="overlay" id="tut">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="sttl" id="tut-ttl">📋 How To Buy UC</div>
+    <div class="tstep"><div class="tnum">1</div><div class="ttxt" id="tut-s1">Browse the bundles and tap <b>Select</b> on the ones you want. You can pick multiple!</div></div>
+    <div class="tstep"><div class="tnum">2</div><div class="ttxt" id="tut-s2">Tap the gold <b>Go to Shop</b> bar at the bottom. Your cart will be ready.</div></div>
+    <div class="tstep"><div class="tnum">3</div><div class="ttxt" id="tut-s3">Choose your payment method and send the exact total to the number shown.</div></div>
+    <div class="tstep"><div class="tnum">4</div><div class="ttxt" id="tut-s4">Screenshot the payment confirmation and upload it in the Shop tab.</div></div>
+    <div class="tstep"><div class="tnum">5</div><div class="ttxt" id="tut-s5">Confirm your PUBG ID and mobile, add a note if needed, then press Confirm Order.</div></div>
+    <div class="tstep"><div class="tnum">6</div><div class="ttxt" id="tut-s6">Track your order in the Orders tab. UC will be added after admin confirms.</div></div>
+    <div class="twarn" id="tut-warn">🚫 NO REFUNDS — All sales are final. Double-check your PUBG ID!</div>
+    <div class="tpay">
+      <div>📱 <b>Vodafone Cash:</b> 01282675787</div>
+      <div>🟠 <b>Orange Cash:</b> 01282675787</div>
+      <div>🔵 <b>Etisalat Cash:</b> 01282675787</div>
+    </div>
+    <button class="btn btn-gold" onclick="closeTut()" id="tut-ok">✅ I Understand — Let's Start!</button>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div class="page active" id="pg-welcome">
+  <div class="w-wrap">
+    <div class="w-orb">🎮</div>
+    <h1 class="w-title">HOLTZ STORE</h1>
+    <p class="w-sub" id="w-sub">Egypt's trusted PUBG UC store.<br>Fast, safe, and always available.</p>
+    <div class="w-tags">
+      <span class="w-tag" id="wt1">⚡ Instant Delivery</span>
+      <span class="w-tag" id="wt2">🔒 Secure</span>
+      <span class="w-tag" id="wt3">💰 Best Prices</span>
+    </div>
+    <div class="w-btns">
+      <button class="btn btn-gold" onclick="gp('pg-login')" id="w-login">Login</button>
+      <button class="btn btn-outline" onclick="gp('pg-signup')" id="w-signup">Sign Up</button>
+    </div>
+    <button class="w-lang" onclick="toggleLang()" id="w-lang">عربي</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="page" id="pg-login">
+  <div class="auth-scroll">
+    <div class="auth-hd">
+      <button class="back-btn" onclick="gp('pg-welcome')">←</button>
+      <h2 class="auth-title" id="al-ttl">Login</h2>
+    </div>
+    <div class="fg"><label id="al-un">USERNAME</label><input class="fi" id="l-user" type="text" autocomplete="username"></div>
+    <div class="fg"><label id="al-pw">PASSWORD</label><div class="pw-wrap"><input class="fi" id="l-pass" type="password" autocomplete="current-password"><button class="pw-eye" type="button" onclick="togglePw('l-pass',this)">👁</button></div></div>
+    <button class="btn btn-gold" style="margin-top:8px;" onclick="doLogin()" id="l-btn">Login</button>
+    <p class="auth-foot" id="l-foot"></p>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div class="page" id="pg-signup">
+  <div class="auth-scroll">
+    <div class="auth-hd">
+      <button class="back-btn" onclick="gp('pg-welcome')">←</button>
+      <h2 class="auth-title" id="as-ttl">Create Account</h2>
+    </div>
+    <div class="fg">
+      <label id="as-un">USERNAME</label>
+      <input class="fi" id="s-user" type="text" autocomplete="username" oninput="liveUser()">
+      <div class="fmsg" id="msg-user"></div>
+    </div>
+    <div class="fg">
+      <label id="as-pid">PUBG MOBILE ID</label>
+      <input class="fi" id="s-pubg" type="text" placeholder="e.g. 5123456789" oninput="livePubg()">
+      <div class="fmsg" id="msg-pubg"></div>
+    </div>
+    <div class="fg"><label id="as-mob">MOBILE NUMBER</label><input class="fi" id="s-mobile" type="tel" placeholder="01xxxxxxxxx"></div>
+    <div class="fg"><label id="as-pw">PASSWORD</label><div class="pw-wrap"><input class="fi" id="s-pass" type="password" autocomplete="new-password" oninput="livePw()"><button class="pw-eye" type="button" onclick="togglePw('s-pass',this)">👁</button></div></div>
+    <div class="fg">
+      <label id="as-cpw">CONFIRM PASSWORD</label>
+      <div class="pw-wrap"><input class="fi" id="s-conf" type="password" autocomplete="new-password" oninput="livePw()"><button class="pw-eye" type="button" onclick="togglePw('s-conf',this)">👁</button></div>
+      <div class="fmsg" id="msg-pw"></div>
+    </div>
+    <button class="btn btn-gold" style="margin-top:8px;" onclick="doSignup()" id="s-btn">Create Account</button>
+    <p class="auth-foot" id="s-foot"></p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="page" id="pg-app">
+  <div class="topbar">
+    <div class="t-left">
+      <span style="font-size:22px;line-height:1;">🎮</span>
+      <span class="t-logo">HOLTZ</span>
+      <span class="adm-badge" id="adm-badge">ADMIN</span>
+    </div>
+    <div class="t-right">
+      <div class="upill"><div class="uav" id="u-av">U</div><span class="unm" id="u-nm">User</span></div>
+      <button class="icobtn" onclick="toggleLang()" id="top-lang" title="Language">🌐</button>
+      <button class="icobtn" onclick="doLogout()" title="Logout">⏏</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+
+    <!-- DASHBOARD -->
+    <div class="tab on" id="tab-dash">
+      <div class="dash-banner">
+        <div class="dash-banner-ttl" id="db-ttl">⚡ HOLTZ UC Store</div>
+        <div class="dash-banner-txt" id="db-txt">Top up your PUBG Mobile with the best prices in Egypt. Select one or more bundles and head to Shop to complete your order instantly.</div>
+      </div>
+      <div class="dash-stats">
+        <div class="dstat"><div class="dstat-num">12</div><div class="dstat-lbl" id="ds1">Bundles</div></div>
+        <div class="dstat"><div class="dstat-num">60</div><div class="dstat-lbl" id="ds2">Min UC</div></div>
+        <div class="dstat"><div class="dstat-num">60K</div><div class="dstat-lbl" id="ds3">Max UC</div></div>
+      </div>
+      <div class="sec-hd">
+        <div class="sec-ttl" id="dash-ttl">Choose Your Bundle</div>
+        <div class="sec-sub" id="dash-sub">Tap <b style="color:var(--gold)">Select</b> to add to your cart</div>
+      </div>
+      <div class="bgrid" id="bundle-grid"></div>
+      <div style="height:10px;flex-shrink:0;"></div>
+    </div>
+
+    <!-- SHOP -->
+    <div class="tab" id="tab-shop">
+      <div class="empty" id="shop-empty">
+        <div class="empty-ico">🛒</div>
+        <p id="shop-empty-txt">No bundles selected.<br>Go to Dashboard and tap Select!</p>
+        <button class="btn btn-outline" style="width:auto;padding:10px 22px;margin-top:14px;" onclick="switchTab('dash')" id="shop-go-dash">Go to Dashboard</button>
+      </div>
+      <div id="shop-form" style="display:none;flex-direction:column;">
+        <div class="shop-pad">
+          <div class="sumcard">
+            <div class="sum-ttl" id="shop-sum-ttl">🛒 Order Summary</div>
+            <div id="shop-items"></div>
+            <div class="srow" style="margin-top:4px;">
+              <span class="slbl" style="font-weight:700;" id="shop-total-lbl">Total UC</span>
+              <span class="sval" style="color:var(--gold);font-family:'Rajdhani',sans-serif;font-size:18px;" id="shop-tuc"></span>
+            </div>
+            <div class="srow">
+              <span class="slbl" style="font-weight:700;" id="shop-price-lbl">Total Price</span>
+              <span class="sval big" id="shop-tprice"></span>
+            </div>
+          </div>
+
+          <div class="slabel" id="pay-lbl">PAYMENT METHOD</div>
+          <div class="pay-row">
+            <div class="paybtn" id="pb-v" onclick="setPay('Vodafone Cash')">📱 Vodafone</div>
+            <div class="paybtn" id="pb-o" onclick="setPay('Orange Cash')">🟠 Orange</div>
+            <div class="paybtn" id="pb-e" onclick="setPay('Etisalat Cash')">🔵 Etisalat</div>
+          </div>
+          <div class="payinst" id="payinst">
+            <div class="pi-lbl" id="pi-lbl">Send the exact amount to:</div>
+            <div class="pi-num">01282675787</div>
+            <div class="pi-via" id="pi-via"></div>
+          </div>
+
+          <div class="slabel" id="ss-lbl">PAYMENT SCREENSHOT</div>
+          <div class="upzone" id="upzone">
+            <input type="file" id="ss-inp" accept="image/*" onchange="onSS(this)" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:10;">
+            <div id="up-ph">
+              <div class="upzone-icon">📷</div>
+              <div class="upzone-txt" id="up-txt">Tap here to upload screenshot</div>
+            </div>
+            <img id="ss-prev" alt="preview">
+          </div>
+
+          <div class="fg"><label id="cf-pid-lbl">CONFIRM PUBG ID</label><input class="fi" id="cf-pubg" type="text"></div>
+          <div class="fg"><label id="cf-mob-lbl">CONFIRM MOBILE NUMBER</label><input class="fi" id="cf-mob" type="tel" placeholder="01xxxxxxxxx"></div>
+          <div class="fg">
+            <label id="note-lbl">NOTE (OPTIONAL)</label>
+            <textarea class="note-area" id="cust-note" rows="3"></textarea>
+          </div>
+          <div class="fg" style="display:flex;gap:8px;align-items:flex-end;">
+            <div style="flex:1;"><label id="promo-lbl">PROMO CODE</label><input class="fi" id="promo-inp" type="text" style="text-transform:uppercase;"></div>
+            <button class="btn btn-ghost btn-sm" id="promo-apply-btn" style="margin-bottom:0;padding:13px 16px;" onclick="applyPromo()">Apply</button>
+          </div>
+          <div class="fmsg" id="promo-msg" style="margin-top:-10px;margin-bottom:10px;"></div>
+          <button class="btn btn-gold" onclick="submitOrder()" id="sh-confirm">✅ Confirm Order</button>
+          <div style="height:10px;flex-shrink:0;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="tab" id="tab-orders">
+      <div class="tab-pad">
+        <div class="sec-ttl" id="ord-ttl" style="margin-bottom:8px;">My Orders</div>
+        <div class="frow">
+          <button class="ftag on" onclick="setFilter('all',this)" id="ft-all">All</button>
+          <button class="ftag" onclick="setFilter('pending',this)" id="ft-pend">Pending</button>
+          <button class="ftag" onclick="setFilter('received',this)" id="ft-rcv">Received</button>
+          <button class="ftag" onclick="setFilter('completed',this)" id="ft-done">Completed</button>
+          <button class="ftag" onclick="setFilter('cancelled',this)" id="ft-cancel">Cancelled</button>
+        </div>
+        <div id="orders-list"></div>
+        <div class="ord-refresh-row">
+          <button class="btn btn-ghost" style="flex:1;" onclick="loadOrders()" id="ord-refresh">🔄 Refresh</button>
+          <span class="ord-auto-lbl" id="ord-auto-lbl">Auto ↻ 60s</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="tab" id="tab-settings">
+      <div class="tab-pad">
+        <div class="sec-ttl" id="set-ttl" style="margin-bottom:14px;">Settings</div>
+        <div class="scard">
+          <div class="scard-ttl" id="set-acc">ACCOUNT INFO</div>
+          <div class="sitem" style="cursor:default;"><span class="sitem-lbl" id="set-un-lbl">Username</span><span class="sitem-val" id="set-un"></span></div>
+          <div class="sitem" style="cursor:default;"><span class="sitem-lbl">PUBG ID</span><span class="sitem-val" id="set-pid"></span></div>
+          <div class="sitem" style="cursor:default;"><span class="sitem-lbl" id="set-mob-lbl">Mobile</span><span class="sitem-val" id="set-mob"></span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-ttl" id="set-pref">PREFERENCES</div>
+          <div class="sitem" onclick="toggleLang()">
+            <span class="sitem-lbl" id="set-lang-lbl">Language</span>
+            <span class="sitem-val" id="set-lang-val">English</span>
+          </div>
+          <div class="sitem" onclick="toggleWANotify()">
+            <span class="sitem-lbl" id="set-wa-notify-lbl">WA Notify on Order</span>
+            <span class="sitem-val" id="set-wa-notify-val" style="color:var(--ok);">ON</span>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-ttl" id="set-help">HELP</div>
+          <div class="sitem" onclick="showTut()"><span class="sitem-lbl" id="set-how">How to Buy UC</span><span class="arr">›</span></div>
+          <div class="sitem" onclick="contactWA()"><span class="sitem-lbl" id="set-wa">Contact on WhatsApp</span><span class="arr">›</span></div>
+        </div>
+        <button class="btn btn-danger" style="margin-top:4px;" onclick="doLogout()" id="set-out">⏏ Logout</button>
+        <div class="ver">HOLTZ Store v4.0</div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="tab" id="tab-admin">
+      <div class="tab-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="sec-ttl" id="adm-ttl">📦 Incoming Orders</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="rt-status" title="Realtime connection" style="font-size:14px;"></span>
+            <span id="pend-cnt" style="font-size:12px;color:var(--info);font-weight:700;"></span>
+          </div>
+        </div>
+        <!-- Search -->
+        <div class="adm-search-wrap">
+          <input class="adm-search" id="adm-search" type="text" placeholder="Search by username or order #" oninput="renderAdmin()">
+        </div>
+        <div id="admin-list"></div>
+        <button class="btn btn-ghost" style="margin-top:6px;" onclick="loadAdmin()" id="adm-refresh">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- ⚡ POWER TAB -->
+    <div class="tab" id="tab-power">
+      <div class="tab-pad">
+        <div class="sec-ttl" style="margin-bottom:4px;">⚡ Power Panel</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:14px;">Admin control center — handle with care</div>
+
+        <!-- PROMO CONFIG -->
+        <div class="pw-card">
+          <div class="pw-card-hd">🎟️ Promo Code</div>
+          <div class="pw-row">
+            <span class="pw-lbl">Status</span>
+            <button class="toggle-sw" id="pw-promo-toggle" onclick="pwTogglePromo()"></button>
+          </div>
+          <div class="pw-row"><span class="pw-lbl">Current Code</span><span class="pw-val" id="pw-promo-code">—</span></div>
+          <div class="pw-row"><span class="pw-lbl">Discount</span><span class="pw-val" id="pw-promo-pct">—</span></div>
+          <div class="pw-row"><span class="pw-lbl">Times Used</span><span class="pw-val" id="pw-promo-used">—</span></div>
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:flex-end;">
+            <div style="flex:2;">
+              <div class="pw-mini-lbl">New Code</div>
+              <input class="fi pw-fi" id="pw-code-inp" type="text" style="text-transform:uppercase;" placeholder="e.g. HOLTZ2025">
+            </div>
+            <div style="flex:1;">
+              <div class="pw-mini-lbl">Discount %</div>
+              <input class="fi pw-fi" id="pw-pct-inp" type="number" min="1" max="80" placeholder="6">
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="pwSavePromo()" style="margin-bottom:0;">💾 Save</button>
+          </div>
+        </div>
+
+        <!-- BUNDLES PRICES EDITOR -->
+        <div class="pw-card">
+          <div class="pw-card-hd">💰 Bundle Prices</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:10px;">Edit live prices. Changes apply instantly to all users.</div>
+          <div id="pw-bundle-list"></div>
+          <button class="btn btn-gold" style="margin-top:10px;" onclick="pwSavePrices()">💾 Save All Prices</button>
+        </div>
+
+        <!-- USERS DATABASE -->
+        <div class="pw-card">
+          <div class="pw-card-hd">👥 Users</div>
+          <div class="adm-search-wrap" style="margin-bottom:10px;">
+            <input class="adm-search" id="pw-user-search" type="text" placeholder="Search users..." oninput="pwFilterUsers()">
+          </div>
+          <div id="pw-user-list"></div>
+          <button class="btn btn-ghost" style="margin-top:8px;" onclick="pwLoadUsers()">🔄 Refresh Users</button>
+        </div>
+
+        <!-- DANGER ZONE -->
+        <div class="pw-card" style="border-color:rgba(255,64,96,.25);">
+          <div class="pw-card-hd" style="color:var(--err);">☢️ Danger Zone</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.5;">These actions are permanent and cannot be undone.</div>
+          <button class="btn btn-danger" style="margin-bottom:8px;" onclick="pwClearCompleted()">🗑️ Delete All Completed Orders</button>
+          <button class="btn btn-danger" style="margin-bottom:8px;" onclick="pwClearCancelled()">🗑️ Delete All Cancelled Orders</button>
+          <button class="btn btn-danger" style="margin-bottom:8px;" onclick="pwClearAllOrders()">💣 Delete ALL Orders</button>
+          <button class="btn btn-danger" onclick="pwDeleteAllUsers()">👥💣 Delete ALL Users</button>
+        </div>
+
+        <!-- STORE STATS -->
+        <div class="pw-card">
+          <div class="pw-card-hd">📊 Store Stats</div>
+          <div id="pw-stats-list"><div class="empty" style="padding:20px;"><div class="empty-ico" style="font-size:28px;">📊</div><p style="font-size:12px;">Tap Refresh to load</p></div></div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn btn-ghost" style="flex:1;" onclick="pwLoadStats()">📊 Load Stats</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="pwExportCSV()">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <!-- SQL TERMINAL -->
+        <div class="pw-card">
+          <div class="pw-card-hd">💻 SQL Terminal</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:8px;line-height:1.6;">
+            Run real SQL on your Supabase database.
+          </div>
+          <div style="background:var(--bg);border-radius:8px;padding:10px;margin-bottom:10px;border:1px solid rgba(255,64,96,.25);">
+            <div style="font-size:11px;color:var(--err);font-weight:700;margin-bottom:6px;">⚠️ RE-RUN THIS in Supabase SQL Editor — fixes terminal errors + enables realtime:</div>
+            <div style="font-size:10px;font-family:monospace;color:#a78bfa;line-height:1.7;user-select:all;word-break:break-word;">
+              See copied SQL after tapping the button below ↓
+            </div>
+            <button class="btn btn-gold btn-sm" style="margin-top:8px;" onclick="termCopySetup()">📋 Copy Full Setup SQL</button>
+          </div>
+          <!-- Quick presets -->
+          <div class="term-presets">
+            <span class="term-preset" onclick="termSet('SELECT * FROM orders ORDER BY created_at DESC LIMIT 20')">orders</span>
+            <span class="term-preset" onclick="termSet('SELECT * FROM orders WHERE status=\'pending\'')">pending</span>
+            <span class="term-preset" onclick="termSet('SELECT * FROM users ORDER BY created_at DESC')">users</span>
+            <span class="term-preset" onclick="termSet('SELECT COUNT(*) FROM orders')">count orders</span>
+            <span class="term-preset" onclick="termSet('SELECT COUNT(*) FROM users')">count users</span>
+            <span class="term-preset" onclick="termSet('DELETE FROM orders WHERE status=\'completed\'')">del completed</span>
+            <span class="term-preset" onclick="termSet('DELETE FROM orders WHERE status=\'cancelled\'')">del cancelled</span>
+            <span class="term-preset" onclick="termSet('TRUNCATE TABLE orders RESTART IDENTITY CASCADE')">del ALL orders</span>
+            <span class="term-preset" onclick="termSet('TRUNCATE TABLE users RESTART IDENTITY CASCADE')">del ALL users</span>
+            <span class="term-preset" onclick="termSet('ALTER TABLE orders DISABLE ROW LEVEL SECURITY')">disable RLS orders</span>
+            <span class="term-preset" onclick="termSet('ALTER TABLE users DISABLE ROW LEVEL SECURITY')">disable RLS users</span>
+            <span class="term-preset" onclick="termSet('ALTER PUBLICATION supabase_realtime ADD TABLE orders')">enable realtime</span>
+            <span class="term-preset" onclick="termSet('SELECT column_name, data_type FROM information_schema.columns WHERE table_name=\'orders\' ORDER BY ordinal_position')">schema orders</span>
+            <span class="term-preset" onclick="termSet('GRANT ALL PRIVILEGES ON TABLE orders TO anon, authenticated')">fix permissions</span>
+          </div>
+          <div class="term-box">
+            <div class="term-topbar">
+              <div class="term-dot" style="background:#ff5f57;"></div>
+              <div class="term-dot" style="background:#febc2e;"></div>
+              <div class="term-dot" style="background:#28c840;"></div>
+              <span class="term-title">HOLTZ SQL TERMINAL</span>
+              <button onclick="termClear()" style="background:none;border:none;color:var(--text3);font-size:11px;cursor:pointer;padding:0 4px;">CLEAR</button>
+            </div>
+            <div class="term-output" id="term-output">
+              <div class="term-line-info">💻 HOLTZ SQL Terminal — paste any SQL and tap RUN</div>
+              <div class="term-line-info">Supports SELECT, INSERT, UPDATE, DELETE, ALTER, CREATE, DROP...</div>
+            </div>
+            <textarea class="term-inp-area" id="term-inp" placeholder="-- Paste your SQL here&#10;SELECT * FROM orders LIMIT 10;" autocomplete="off" spellcheck="false" rows="4"></textarea>
+            <div style="display:flex;gap:6px;padding:8px;background:#0d0d1a;border-top:1px solid rgba(168,85,247,.15);">
+              <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="termClear()">🗑️ Clear</button>
+              <button class="btn btn-gold btn-sm" style="flex:2;" onclick="termRun()">▶ Run SQL</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:10px;"></div>
+      </div>
+    </div>
+
+  </div><!-- app-body -->
+
+  <!-- Cart floating bar -->
+  <div class="cart-bar" id="cart-bar">
+    <div class="cart-info">
+      <div class="cart-uc" id="cart-uc-txt">0 UC</div>
+      <div class="cart-price" id="cart-price-txt">£0 EGP</div>
+    </div>
+    <button class="cart-go" onclick="switchTab('shop')" id="cart-go-btn">🛒 Go to Shop →</button>
+  </div>
+
+  <div class="bnav" id="bnav"></div>
+</div><!-- pg-app -->
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirm-dlg">
+  <div class="confirm-box">
+    <div class="confirm-ico" id="cdlg-ico">⚠️</div>
+    <div class="confirm-ttl" id="cdlg-ttl">Are you sure?</div>
+    <div class="confirm-msg" id="cdlg-msg"></div>
+    <div class="confirm-btns">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-gold" style="flex:1;" id="cdlg-ok" onclick="execConfirm()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- CANCEL MODAL -->
+<div class="cancel-overlay" id="cancel-modal">
+  <div class="cancel-sheet">
+    <div class="handle" style="width:34px;height:3px;background:var(--bg5);border-radius:2px;margin:0 auto 16px;"></div>
+    <div class="cancel-ttl" id="cm-ttl">❌ Cancel Order</div>
+    <div class="cancel-sub" id="cm-sub">Please confirm you understand there is no refund, then optionally tell us why you're cancelling.</div>
+    <div class="noref-box" onclick="toggleNoref()">
+      <div class="noref-chk" id="noref-chk">✓</div>
+      <div class="noref-txt" id="cm-noref-txt">I understand that cancelling does not guarantee a refund. I agree to discuss any refund directly with the owner on WhatsApp.</div>
+    </div>
+    <div class="fg"><label id="cm-reason-lbl">REASON (OPTIONAL)</label><input class="fi" id="cancel-reason" type="text"></div>
+    <div class="cancel-btns">
+      <button class="btn btn-ghost" style="flex:1;" id="cm-back" onclick="closeCancelModal()">← Back</button>
+      <button class="btn btn-danger" style="flex:1;" id="cm-confirm-btn" onclick="confirmCancel()">❌ Cancel Order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ── CONFIG ── */
+const SB_URL='https://nqupyzlykwpzjzejdpxe.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xdXB5emx5a3dwemp6ZWpkcHhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2NzEzOTAsImV4cCI6MjA4OTI0NzM5MH0.dsQKiXIA89a9X_2k1Pj43Ec7TJTBdCbOaivMUupbC-4';
+const PHONE='01282675787';
+
+/* ── BUNDLES ── */
+const BUNDLES=[
+  {uc:60,   price:50,   hot:false,en:'Great for daily missions.',                  ar:'مثالية للمهام اليومية.'},
+  {uc:300,  price:250,  hot:true, en:'Most popular! Great value starter pack.',    ar:'الأكثر طلباً! قيمة رائعة.'},
+  {uc:600,  price:500,  hot:false,en:'Unlock skins & crates easily.',              ar:'افتح السكنات والصناديق.'},
+  {uc:1500, price:1250, hot:false,en:'Ideal for Elite Pass or outfit bundles.',    ar:'مثالي للباس الخبير.'},
+  {uc:3000, price:2500, hot:true, en:'Best seller — covers full season.',          ar:'الأكثر مبيعاً — يغطي الموسم.'},
+  {uc:6000, price:5000, hot:false,en:'Stock up for a full month of gaming.',       ar:'مخزون شهر كامل.'},
+  {uc:12000,price:10000,hot:false,en:'Power player pack — max value.',             ar:'باقة اللاعب المحترف.'},
+  {uc:18000,price:15000,hot:false,en:'For serious collectors & top-ups.',          ar:'للمجمعين والمحترفين.'},
+  {uc:24000,price:20000,hot:false,en:'Premium bundle for elite players.',          ar:'باقة بريميوم للنخبة.'},
+  {uc:30000,price:25000,hot:false,en:'Ultimate pack — full arsenal unlocked.',     ar:'الباقة المطلقة — كل شيء.'},
+  {uc:36000,price:30000,hot:false,en:'Top tier — for the true legends.',           ar:'للأساطير الحقيقية.'},
+  {uc:60000,price:50000,hot:false,en:'Maximum UC — become unstoppable.',           ar:'أقصى UC — كن لا يُقهر.'},
+];
+
+/* ── TRANSLATIONS ── */
+const TX={
+  en:{
+    w_sub:"Egypt's trusted PUBG UC store.\nFast, safe, and always available.",
+    wt1:'⚡ Instant Delivery',wt2:'🔒 Secure',wt3:'💰 Best Prices',
+    login:'Login',signup:'Sign Up',create:'Create Account',
+    no_acct:"Don't have an account?",have_acct:'Already have an account?',
+    un:'USERNAME',pid:'PUBG MOBILE ID',mob:'MOBILE NUMBER',pw:'PASSWORD',cpw:'CONFIRM PASSWORD',
+    ph_un:'Choose a username',ph_pid:'e.g. 5123456789',ph_pw:'Min. 6 characters',ph_cpw:'Repeat your password',ph_lun:'Enter your username',ph_lpw:'Enter your password',
+    db_ttl:'⚡ HOLTZ UC Store',
+    db_txt:'Top up your PUBG Mobile with the best prices in Egypt. Select one or more bundles and head to Shop to complete your order instantly.',
+    ds1:'Bundles',ds2:'Min UC',ds3:'Max UC',
+    dash_ttl:'Choose Your Bundle',dash_sub:'Tap <b style="color:var(--gold)">Select</b> to add to your cart',
+    shop_empty:'No bundles selected.\nGo to Dashboard and tap Select!',go_dash:'Go to Dashboard',
+    sum_ttl:'🛒 Order Summary',total_uc:'Total UC',total_price:'Total Price',
+    pay_lbl:'PAYMENT METHOD',send_to:'Send the exact amount to:',
+    ss_lbl:'PAYMENT SCREENSHOT',tap_up:'Tap here to upload screenshot',
+    cf_pid:'CONFIRM PUBG ID',cf_mob:'CONFIRM MOBILE NUMBER',
+    note_lbl:'NOTE (OPTIONAL)',note_ph:"Any note for the admin... e.g. 'Please top up after 6 PM'",
+    confirm_ord:'✅ Confirm Order',
+    ord_ttl:'My Orders',all:'All',pending:'Pending',received:'Received',completed:'Completed',refresh:'🔄 Refresh',
+    adm_ttl:'📦 Incoming Orders',
+    mark_rcv:'✓ Received',mark_done:'✓✓ Done',report:'⚠️ Report Issue',wa_btn:'💬 WhatsApp',
+    set_ttl:'Settings',set_acc:'ACCOUNT INFO',set_pref:'PREFERENCES',set_help:'HELP',
+    set_lang_lbl:'Language',set_lang_val:'English → عربي',
+    set_how:'How to Buy UC',set_wa:'Contact on WhatsApp',set_out:'⏏ Logout',set_un_lbl:'Username',set_mob_lbl:'Mobile',
+    no_ord:'No orders yet.',loading:'Loading...',submitting:'Submitting order...',
+    fill:'Please fill all fields',pw_short:'Password must be at least 6 characters',pw_no_match:'Passwords do not match',
+    user_exists:'Username already taken',pubg_exists:'PUBG ID already registered',
+    reserved:'That ID is reserved',bad_login:'Wrong username or password',
+    ord_ok:'Order submitted!',
+    no_bundle:'Select at least one bundle',no_pay:'Choose a payment method',no_ss:'Upload your payment screenshot',
+    cart_go:'🛒 Go to Shop →',
+    tut_ttl:'📋 How To Buy UC',
+    tut_s1:'Browse the bundles and tap <b>Select</b> on the ones you want. You can pick multiple!',
+    tut_s2:'Tap the gold <b>Go to Shop</b> bar at the bottom. Your cart will be ready.',
+    tut_s3:'Choose your payment method and send the exact total to the number shown.',
+    tut_s4:'Screenshot the payment confirmation and upload it in the Shop tab.',
+    tut_s5:'Confirm your PUBG ID and mobile, add a note if needed, then press Confirm Order.',
+    tut_s6:'Track your order in the Orders tab. UC will be added after admin confirms.',
+    tut_warn:'🚫 NO REFUNDS — All sales are final. Double-check your PUBG ID!',
+    tut_ok:"✅ I Understand — Let's Start!",
+    user_avail:'Username available ✓',pubg_avail:'PUBG ID available ✓',pw_match:'Passwords match ✓',
+    promo_lbl:'PROMO CODE',promo_ph:'Enter promo code',promo_apply:'Apply',
+    promo_ok:'🎉 Promo applied! 6% off',promo_err:'Invalid promo code',promo_already:'Promo already applied',
+    cancelled:'Cancelled',cancel_ord:'❌ Cancel Order',
+    cm_ttl:'❌ Cancel Order',cm_sub:'Confirm you understand there is no refund, then optionally explain why.',
+    cm_noref:'I understand cancelling does not guarantee a refund. I agree to discuss with the owner on WhatsApp.',
+    cm_reason:'REASON (OPTIONAL)',cm_back:'← Back',cm_confirm:'❌ Cancel Order',
+    cm_noref_err:'Please check the box first',
+    adm_cancel:'❌ Cancel',
+    adm_search_ph:'Search by username or order #',
+    pp_ttl:'🎟️ Promo Code',pp_active:'Promo Active',pp_code_lbl:'Code',pp_pct_lbl:'Discount',pp_used_lbl:'Used by',pp_new_code:'NEW CODE',pp_new_pct:'DISCOUNT %',pp_save:'💾',
+    pp_saved:'Promo settings saved!',pp_save_err:'Failed to save',
+    dup_ttl:'Pending Order Exists',dup_msg:'You already have a pending order. Submit a new one anyway?',dup_confirm:'Yes, Submit',dup_cancel:'Cancel',
+    ord_auto:'Auto ↻ 60s',
+    promo_disabled:'Promo code is currently disabled',
+  },
+  ar:{
+    w_sub:'متجرك الموثوق لشحن UC في مصر.\nسريع وآمن ومتاح دائماً.',
+    wt1:'⚡ توصيل فوري',wt2:'🔒 آمن',wt3:'💰 أفضل الأسعار',
+    login:'تسجيل الدخول',signup:'إنشاء حساب',create:'إنشاء حساب',
+    no_acct:'ليس لديك حساب؟',have_acct:'لديك حساب بالفعل؟',
+    un:'اسم المستخدم',pid:'رقم لاعب PUBG',mob:'رقم الموبايل',pw:'كلمة المرور',cpw:'تأكيد كلمة المرور',
+    ph_un:'اختر اسم مستخدم',ph_pid:'مثال: 5123456789',ph_pw:'6 أحرف على الأقل',ph_cpw:'كرر كلمة المرور',ph_lun:'أدخل اسم المستخدم',ph_lpw:'أدخل كلمة المرور',
+    db_ttl:'⚡ متجر HOLTZ لـ UC',
+    db_txt:'شحن PUBG Mobile بأفضل الأسعار في مصر. اختر باقة أو أكثر واذهب للمتجر لإتمام طلبك بسرعة.',
+    ds1:'باقة',ds2:'أقل UC',ds3:'أعلى UC',
+    dash_ttl:'اختر باقتك',dash_sub:'اضغط <b style="color:var(--gold)">اختيار</b> لإضافة باقة للسلة',
+    shop_empty:'لم تختر أي باقة.\nاذهب للرئيسية واضغط اختيار!',go_dash:'اذهب للرئيسية',
+    sum_ttl:'🛒 ملخص الطلب',total_uc:'مجموع UC',total_price:'المبلغ الإجمالي',
+    pay_lbl:'طريقة الدفع',send_to:'أرسل المبلغ بالضبط إلى:',
+    ss_lbl:'صورة الدفع',tap_up:'اضغط هنا لرفع صورة الدفع',
+    cf_pid:'تأكيد رقم لاعب PUBG',cf_mob:'تأكيد رقم الموبايل',
+    note_lbl:'ملاحظة (اختياري)',note_ph:'أي ملاحظة للمالك... مثلاً: "شحن بعد الساعة 6 مساءً"',
+    confirm_ord:'✅ تأكيد الطلب',
+    ord_ttl:'طلباتي',all:'الكل',pending:'قيد الانتظار',received:'تم الاستلام',completed:'مكتمل',refresh:'🔄 تحديث',
+    adm_ttl:'📦 الطلبات الواردة',
+    mark_rcv:'✓ تم الاستلام',mark_done:'✓✓ تم التنفيذ',report:'⚠️ الإبلاغ',wa_btn:'💬 واتساب',
+    set_ttl:'الإعدادات',set_acc:'معلومات الحساب',set_pref:'التفضيلات',set_help:'المساعدة',
+    set_lang_lbl:'اللغة',set_lang_val:'عربي → English',
+    set_how:'كيف تشتري UC',set_wa:'التواصل عبر واتساب',set_out:'⏏ تسجيل الخروج',set_un_lbl:'اسم المستخدم',set_mob_lbl:'الموبايل',
+    no_ord:'لا توجد طلبات بعد.',loading:'جاري التحميل...',submitting:'جاري إرسال الطلب...',
+    fill:'يرجى ملء جميع الحقول',pw_short:'كلمة المرور 6 أحرف على الأقل',pw_no_match:'كلمتا المرور غير متطابقتين',
+    user_exists:'اسم المستخدم مستخدم بالفعل',pubg_exists:'رقم PUBG مسجل بالفعل',
+    reserved:'هذا المعرف محجوز',bad_login:'اسم المستخدم أو كلمة المرور خاطئة',
+    ord_ok:'تم إرسال الطلب بنجاح!',
+    no_bundle:'اختر باقة واحدة على الأقل',no_pay:'اختر طريقة الدفع',no_ss:'ارفع صورة الدفع',
+    cart_go:'🛒 اذهب للمتجر ←',
+    tut_ttl:'📋 كيف تشتري UC',
+    tut_s1:'تصفح الباقات واضغط <b>اختيار</b> على ما تريد. يمكنك اختيار أكثر من باقة!',
+    tut_s2:'اضغط على شريط <b>اذهب للمتجر</b> الذهبي في الأسفل.',
+    tut_s3:'اختر طريقة الدفع وأرسل المبلغ بالضبط على الرقم الظاهر.',
+    tut_s4:'التقط صورة تأكيد الدفع وارفعها في تبويب المتجر.',
+    tut_s5:'أكد رقم لاعبك ورقم موبايلك، أضف ملاحظة إن أردت، ثم اضغط تأكيد الطلب.',
+    tut_s6:'تابع طلبك في تبويب الطلبات. ستُضاف الـ UC بعد تأكيد المالك.',
+    tut_warn:'🚫 لا استرداد — جميع المبيعات نهائية. تأكد من رقم لاعبك!',
+    tut_ok:'✅ فهمت — هيا نبدأ!',
+    user_avail:'اسم المستخدم متاح ✓',pubg_avail:'رقم PUBG متاح ✓',pw_match:'كلمتا المرور متطابقتان ✓',
+    promo_lbl:'كود الخصم',promo_ph:'أدخل كود الخصم',promo_apply:'تطبيق',
+    promo_ok:'🎉 تم تطبيق الكود! خصم 6%',promo_err:'كود خاطئ',promo_already:'الكود مطبق بالفعل',
+    cancelled:'ملغى',cancel_ord:'❌ إلغاء الطلب',
+    cm_ttl:'❌ إلغاء الطلب',cm_sub:'تأكد أنك تفهم أنه لا استرداد، ثم اشرح سبب الإلغاء اختيارياً.',
+    cm_noref:'أفهم أن الإلغاء لا يضمن الاسترداد. أوافق على مناقشة الأمر مع المالك عبر واتساب.',
+    cm_reason:'السبب (اختياري)',cm_back:'← رجوع',cm_confirm:'❌ إلغاء الطلب',
+    cm_noref_err:'يرجى تأشير المربع أولاً',
+    adm_cancel:'❌ إلغاء',
+    adm_search_ph:'ابحث باسم المستخدم أو رقم الطلب',
+    pp_ttl:'🎟️ كود الخصم',pp_active:'الكود نشط',pp_code_lbl:'الكود',pp_pct_lbl:'الخصم',pp_used_lbl:'استُخدم من قِبل',pp_new_code:'كود جديد',pp_new_pct:'نسبة الخصم',pp_save:'💾',
+    pp_saved:'تم حفظ إعدادات الكود!',pp_save_err:'فشل الحفظ',
+    dup_ttl:'يوجد طلب معلق',dup_msg:'لديك طلب معلق بالفعل. هل تريد إرسال طلب جديد على أي حال؟',dup_confirm:'نعم، إرسال',dup_cancel:'إلغاء',
+    ord_auto:'تحديث تلقائي ↻ 60ث',
+    promo_disabled:'كود الخصم معطل حالياً',
+  }
+};
+let lang=localStorage.getItem('hl')||'en';
+function T(k){return (TX[lang]||TX.en)[k]||k;}
+
+/* ── STATE ── */
+let user=null,isAdmin=false;
+let cart=[];
+let selPay=null,ssBase64=null,ssMime='image/jpeg';
+let promoApplied=false;
+let cancelOrderId=null,norefChecked=false;
+let userOrders=[],curFilter='all',adminOrds=[],pollTimer=null,userPollTimer=null,curTab='dash';
+let lastPendingCount=-1;
+// promo config — persisted to localStorage
+let promoCfg=JSON.parse(localStorage.getItem('hpcfg')||'null')||{active:true,code:'123456789',pct:6};
+function savePromoCfg(){localStorage.setItem('hpcfg',JSON.stringify(promoCfg));}
+
+/* ── SUPABASE ── */
+const SBH={apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Content-Type':'application/json',Prefer:'return=representation','Cache-Control':'no-cache, no-store','Pragma':'no-cache'};
+const SBH_DEL={apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Content-Type':'application/json','Cache-Control':'no-cache, no-store'};
+// Cache busting via headers only — PostgREST rejects unknown URL params (PGRST100)
+async function sbQ(t,q=''){const r=await fetch(`${SB_URL}/rest/v1/${t}?${q}`,{headers:SBH});if(!r.ok)throw new Error(await r.text());return r.json();}
+async function sbI(t,d){const r=await fetch(`${SB_URL}/rest/v1/${t}`,{method:'POST',headers:SBH,body:JSON.stringify(d)});if(!r.ok)throw new Error(await r.text());return r.json();}
+async function sbU(t,f,d){const r=await fetch(`${SB_URL}/rest/v1/${t}?${f}`,{method:'PATCH',headers:SBH,body:JSON.stringify(d)});if(!r.ok)throw new Error(await r.text());return r.json();}
+async function sbD(t,f){const r=await fetch(`${SB_URL}/rest/v1/${t}?${f}`,{method:'DELETE',headers:SBH_DEL});if(!r.ok)throw new Error(await r.text());}
+
+/* ── UI HELPERS ── */
+function load(m){S('loader').classList.add('on');S('load-msg').textContent=m||T('loading');}
+function unload(){S('loader').classList.remove('on');}
+let _tt;
+function toast(m,tp=''){
+  const el=S('toast');el.textContent=m;el.className='show'+(tp?' '+tp:'');
+  clearTimeout(_tt);_tt=setTimeout(()=>el.className='',3400);
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function S(id){return document.getElementById(id);}
+function ST(id,v){const el=S(id);if(el&&v!==undefined)el.textContent=v;}
+function SH(id,v){const el=S(id);if(el&&v!==undefined)el.innerHTML=v;}
+function SP(id,v){const el=S(id);if(el)el.placeholder=v;}
+function closeImg(){S('imgview').classList.remove('on');}
+S('imgview').addEventListener('click',e=>{if(e.target===e.currentTarget)closeImg();});
+function openImg(src){S('imgfull').src=src;S('imgview').classList.add('on');}
+function genNum(){return 'HOLTZ-'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).toUpperCase().slice(2,4);}
+
+/* SHOW/HIDE PASSWORD */
+function togglePw(inputId,btn){
+  const inp=S(inputId);
+  if(inp.type==='password'){inp.type='text';btn.textContent='🙈';}
+  else{inp.type='password';btn.textContent='👁';}
+}
+
+/* PROMO CODE — uses promoCfg object (managed by Power tab) */
+async function applyPromo(){
+  const code=(S('promo-inp').value||'').trim().toUpperCase();
+  const msg=S('promo-msg');
+  if(promoApplied){setFld(S('promo-inp'),msg,'err',T('promo_already'));return;}
+  if(!promoCfg.active){setFld(S('promo-inp'),msg,'err',T('promo_disabled'));return;}
+  if(code!==promoCfg.code){setFld(S('promo-inp'),msg,'err',T('promo_err'));return;}
+  try{
+    const used=await sbQ('orders',`user_id=eq.${user.id}&promo_used=eq.${promoCfg.code}&select=id&limit=1`);
+    if(used&&used.length){
+      setFld(S('promo-inp'),msg,'err',lang==='ar'?'استخدمت هذا الكود من قبل':'You already used this promo code');
+      return;
+    }
+  }catch(e){}
+  promoApplied=true;
+  S('promo-inp').disabled=true;
+  setFld(S('promo-inp'),msg,'ok',T('promo_ok').replace('6%',promoCfg.pct+'%'));
+  renderDash();renderShop();
+}
+function cartPriceAfterPromo(){
+  const base=cartPrice();
+  return promoApplied?Math.round(base*(1-promoCfg.pct/100)):base;
+}
+
+/* floating WA link helper */
+function showWALink(url){
+  const existing=document.getElementById('wa-float-link');
+  if(existing)existing.remove();
+  const link=document.createElement('a');
+  link.id='wa-float-link';link.href=url;link.target='_blank';
+  link.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#25d366;color:#fff;font-weight:700;font-size:13px;padding:11px 20px;border-radius:24px;z-index:9999;text-decoration:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.4);font-family:Nunito,sans-serif;animation:fadeIn .2s ease;';
+  link.textContent='📲 '+(lang==='ar'?'فتح واتساب':'Open WhatsApp');
+  document.body.appendChild(link);
+  setTimeout(()=>{if(link.parentNode)link.remove();},9000);
+}
+
+/* Confirm dialog */
+let _confirmCb=null;
+function showConfirm(ico,ttl,msg,okTxt,cb){
+  ST('cdlg-ico',ico);ST('cdlg-ttl',ttl);
+  SH('cdlg-msg',msg);
+  ST('cdlg-ok',okTxt);
+  _confirmCb=cb;
+  S('confirm-dlg').classList.add('on');
+}
+function closeConfirm(){S('confirm-dlg').classList.remove('on');_confirmCb=null;}
+function execConfirm(){
+  const cb=_confirmCb;
+  closeConfirm();
+  if(cb)cb();
+}
+
+/* Silent auto-refresh for orders (no spinner) */
+async function silentLoadOrders(){
+  if(!user||curTab!=='orders')return;
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/orders?user_id=eq.${user.id}&order=created_at.desc&select=*`,{
+      headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Cache-Control':'no-cache, no-store, must-revalidate','Pragma':'no-cache'}
+    });
+    if(!r.ok)return;
+    const fresh=await r.json();
+    const oldSig=userOrders.map(o=>o.id+o.status).join(',');
+    const newSig=fresh.map(o=>o.id+o.status).join(',');
+    if(oldSig!==newSig){userOrders=fresh;renderOrdersList();}
+  }catch(e){}
+}
+
+/* CANCEL ORDER */
+function openCancelModal(id){
+  cancelOrderId=id;norefChecked=false;
+  S('noref-chk').classList.remove('on');
+  S('cancel-reason').value='';
+  ST('cm-ttl',T('cm_ttl'));ST('cm-sub',T('cm_sub'));
+  ST('cm-noref-txt',T('cm_noref'));ST('cm-reason-lbl',T('cm_reason'));
+  ST('cm-back',T('cm_back'));ST('cm-confirm-btn',T('cm_confirm'));
+  S('cancel-modal').classList.add('on');
+}
+function closeCancelModal(){S('cancel-modal').classList.remove('on');cancelOrderId=null;}
+function toggleNoref(){norefChecked=!norefChecked;S('noref-chk').classList.toggle('on',norefChecked);}
+async function confirmCancel(){
+  if(!norefChecked){toast(T('cm_noref_err'),'err');return;}
+  const reason=S('cancel-reason').value.trim();
+  const savedId=cancelOrderId;
+  const o=userOrders.find(x=>x.id===savedId);
+  // Preserve original note while adding cancel reason
+  const origNote=o?.customer_note||'';
+  const newNote=reason
+    ?('[CANCELLED: '+reason+']'+(origNote?' | '+origNote:''))
+    :(origNote||null);
+  load('...');
+  try{
+    await sbU('orders',`id=eq.${savedId}`,{status:'cancelled',updated_at:new Date().toISOString(),customer_note:newNote});
+    unload();closeCancelModal();
+    if(o){
+      const url=`https://wa.me/2${PHONE}?text=${encodeURIComponent(`❌ HOLTZ Store — Order Cancelled\n#${o.order_number||savedId.slice(0,8)}\nUser: ${o.username}\nPUBG: ${o.pubg_id}\nBundles: ${o.bundles_list||o.bundle_uc+' UC'}\nAmount: £${o.bundle_price} EGP\nReason: ${reason||'No reason given'}`)}`;
+      showWALink(url);
+    }
+    toast(T('cancelled'),'info');loadOrders();
+  }catch(e){unload();toast(e.message,'err');}
+}
+async function adminCancelOrder(id){
+  const o=adminOrds.find(x=>x.id===id);if(!o)return;
+  load('...');
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/orders?id=eq.${id}`,{
+      method:'PATCH',
+      headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Content-Type':'application/json','Cache-Control':'no-cache'},
+      body:JSON.stringify({status:'cancelled',updated_at:new Date().toISOString()})
+    });
+    unload();
+    if(!r.ok){toast('Error: '+await r.text(),'err');return;}
+    const url=`https://wa.me/2${o.mobile_number}?text=${encodeURIComponent(`❌ HOLTZ Store — Your order has been cancelled.\n#${o.order_number||id.slice(0,8)}\nBundles: ${o.bundles_list||o.bundle_uc+' UC'}\nAmount: £${o.bundle_price} EGP\nPlease contact us on WhatsApp to discuss.`)}`;
+    showWALink(url);
+    toast(T('cancelled'),'info');
+    setTimeout(loadAdmin,400);
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+/* BROWSER NOTIFICATIONS (admin) */
+function reqNotifPerm(){
+  if('Notification' in window&&Notification.permission==='default'){
+    Notification.requestPermission();
+  }
+}
+function pushNotif(title,body){
+  if('Notification' in window&&Notification.permission==='granted'){
+    new Notification(title,{body,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎮</text></svg>'});
+  }
+}
+
+/* ── NAV ── */
+function gp(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  S(id).classList.add('active');
+  applyLang();
+}
+
+/* ── LANGUAGE ── */
+function toggleLang(){
+  lang=lang==='en'?'ar':'en';
+  localStorage.setItem('hl',lang);
+  applyLang();
+  if(user){
+    buildNav();
+    const ni=S('ni-'+curTab);if(ni)ni.classList.add('on');
+    if(curTab==='dash')renderDash();
+    else if(curTab==='shop')renderShop();
+    else if(curTab==='orders')renderOrdersList();
+    else if(curTab==='admin')renderAdmin();
+    else if(curTab==='power')loadPower();
+  }
+}
+
+function applyLang(){
+  const AR=lang==='ar';
+  document.body.classList.toggle('rtl',AR);
+  document.documentElement.lang=lang;
+  /* Welcome */
+  SH('w-sub',T('w_sub').replace(/\n/g,'<br>')); ST('wt1',T('wt1')); ST('wt2',T('wt2')); ST('wt3',T('wt3'));
+  ST('w-login',T('login')); ST('w-signup',T('signup'));
+  const wl=S('w-lang');if(wl)wl.textContent=AR?'English':'عربي';
+  /* Login */
+  ST('al-ttl',T('login')); ST('al-un',T('un')); ST('al-pw',T('pw')); ST('l-btn',T('login'));
+  SP('l-user',T('ph_lun')); SP('l-pass',T('ph_lpw'));
+  SH('l-foot',T('no_acct')+' <span class="lnk" onclick="gp(\'pg-signup\')">'+T('signup')+'</span>');
+  /* Signup */
+  ST('as-ttl',T('create')); ST('as-un',T('un')); ST('as-pid',T('pid')); ST('as-mob',T('mob'));
+  ST('as-pw',T('pw')); ST('as-cpw',T('cpw')); ST('s-btn',T('create'));
+  SP('s-user',T('ph_un')); SP('s-pubg',T('ph_pid')); SP('s-pass',T('ph_pw')); SP('s-conf',T('ph_cpw'));
+  SH('s-foot',T('have_acct')+' <span class="lnk" onclick="gp(\'pg-login\')">'+T('login')+'</span>');
+  /* Dashboard */
+  ST('db-ttl',T('db_ttl')); ST('db-txt',T('db_txt'));
+  ST('ds1',T('ds1')); ST('ds2',T('ds2')); ST('ds3',T('ds3'));
+  ST('dash-ttl',T('dash_ttl')); SH('dash-sub',T('dash_sub'));
+  /* Shop */
+  SH('shop-empty-txt',T('shop_empty').replace(/\n/g,'<br>')); ST('shop-go-dash',T('go_dash'));
+  ST('shop-sum-ttl',T('sum_ttl')); ST('shop-total-lbl',T('total_uc')); ST('shop-price-lbl',T('total_price'));
+  ST('pay-lbl',T('pay_lbl')); ST('pi-lbl',T('send_to'));
+  ST('ss-lbl',T('ss_lbl')); ST('up-txt',T('tap_up'));
+  ST('cf-pid-lbl',T('cf_pid')); ST('cf-mob-lbl',T('cf_mob'));
+  ST('note-lbl',T('note_lbl')); SP('cust-note',T('note_ph'));
+  ST('sh-confirm',T('confirm_ord'));
+  /* promo */
+  ST('promo-lbl',T('promo_lbl')); SP('promo-inp',T('promo_ph'));
+  ST('promo-apply-btn',T('promo_apply'));
+  /* cancel modal */
+  ST('cm-ttl',T('cm_ttl')); ST('cm-sub',T('cm_sub'));
+  ST('cm-noref-txt',T('cm_noref')); ST('cm-reason-lbl',T('cm_reason'));
+  ST('cm-back',T('cm_back')); ST('cm-confirm-btn',T('cm_confirm'));
+  /* Orders */
+  ST('ord-ttl',T('ord_ttl')); ST('ft-all',T('all')); ST('ft-pend',T('pending'));
+  ST('ft-rcv',T('received')); ST('ft-done',T('completed')); ST('ft-cancel',T('cancelled')); ST('ord-refresh',T('refresh'));
+  /* Admin */
+  ST('adm-ttl',T('adm_ttl')); ST('adm-refresh',T('refresh'));
+  SP('adm-search',T('adm_search_ph'));
+  ST('ord-auto-lbl',T('ord_auto'));
+  /* Settings */
+  ST('set-ttl',T('set_ttl')); ST('set-acc',T('set_acc')); ST('set-pref',T('set_pref'));
+  ST('set-help',T('set_help')); ST('set-lang-lbl',T('set_lang_lbl')); ST('set-lang-val',T('set_lang_val'));
+  ST('set-how',T('set_how')); ST('set-wa',T('set_wa')); ST('set-out',T('set_out'));
+  ST('set-un-lbl',T('set_un_lbl')); ST('set-mob-lbl',T('set_mob_lbl'));
+  /* Tutorial */
+  ST('tut-ttl',T('tut_ttl'));
+  SH('tut-s1',T('tut_s1')); SH('tut-s2',T('tut_s2')); SH('tut-s3',T('tut_s3'));
+  SH('tut-s4',T('tut_s4')); SH('tut-s5',T('tut_s5')); SH('tut-s6',T('tut_s6'));
+  ST('tut-warn',T('tut_warn')); ST('tut-ok',T('tut_ok'));
+  /* Cart */
+  ST('cart-go-btn',T('cart_go'));
+  /* WA toggle */
+  updateWAToggle();
+}
+
+/* ── SIGNUP LIVE VALIDATION ── */
+let _tu,_tp;
+function liveUser(){
+  const u=S('s-user').value.trim(),el=S('s-user'),msg=S('msg-user');
+  clearTimeout(_tu);
+  el.className='fi';msg.className='fmsg';
+  if(!u)return;
+  if(u==='123456789'){setFld(el,msg,'err',T('reserved'));return;}
+  _tu=setTimeout(async()=>{
+    try{
+      const r=await sbQ('users',`username=eq.${encodeURIComponent(u)}&select=id`);
+      setFld(el,msg,r&&r.length?'err':'ok',r&&r.length?T('user_exists'):T('user_avail'));
+    }catch(e){}
+  },550);
+}
+function livePubg(){
+  const p=S('s-pubg').value.trim(),el=S('s-pubg'),msg=S('msg-pubg');
+  clearTimeout(_tp);
+  el.className='fi';msg.className='fmsg';
+  if(!p)return;
+  if(p==='123456789'){setFld(el,msg,'err',T('reserved'));return;}
+  _tp=setTimeout(async()=>{
+    try{
+      const r=await sbQ('users',`pubg_id=eq.${encodeURIComponent(p)}&select=id`);
+      setFld(el,msg,r&&r.length?'err':'ok',r&&r.length?T('pubg_exists'):T('pubg_avail'));
+    }catch(e){}
+  },550);
+}
+function livePw(){
+  const p=S('s-pass').value,c=S('s-conf').value,el=S('s-conf'),msg=S('msg-pw');
+  if(!c){el.className='fi';msg.className='fmsg';return;}
+  if(p===c)setFld(el,msg,'ok',T('pw_match'));
+  else setFld(el,msg,'err',T('pw_no_match'));
+}
+function setFld(inp,msg,tp,txt){
+  inp.className='fi '+(tp==='err'?'ferr':'fok');
+  msg.className='fmsg show '+tp;
+  msg.textContent=txt;
+}
+
+/* ── AUTH ── */
+async function doLogin(){
+  const u=S('l-user').value.trim(),p=S('l-pass').value.trim();
+  if(!u||!p){toast(T('fill'),'err');return;}
+  load(T('loading'));
+  try{
+    if(u==='123456789'&&p==='123456789'){
+      user={id:'admin',username:'123456789',pubg_id:'123456789',mobile_number:'123456789',is_admin:true};
+      isAdmin=true;saveU();unload();enterApp();return;
+    }
+    const rows=await sbQ('users',`username=eq.${encodeURIComponent(u)}&password=eq.${encodeURIComponent(p)}&select=*`);
+    if(!rows||!rows.length){unload();toast(T('bad_login'),'err');return;}
+    user=rows[0];isAdmin=!!user.is_admin;saveU();unload();enterApp();
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+async function doSignup(){
+  const u=S('s-user').value.trim(),pid=S('s-pubg').value.trim();
+  const mob=S('s-mobile').value.trim(),p=S('s-pass').value.trim(),c=S('s-conf').value.trim();
+  if(!u||!pid||!mob||!p||!c){toast(T('fill'),'err');return;}
+  if(p.length<6){toast(T('pw_short'),'err');return;}
+  if(p!==c){toast(T('pw_no_match'),'err');return;}
+  if(u==='123456789'||pid==='123456789'){toast(T('reserved'),'err');return;}
+  load(T('loading'));
+  try{
+    const eu=await sbQ('users',`username=eq.${encodeURIComponent(u)}&select=id`);
+    if(eu&&eu.length){unload();toast(T('user_exists'),'err');return;}
+    const ep=await sbQ('users',`pubg_id=eq.${encodeURIComponent(pid)}&select=id`);
+    if(ep&&ep.length){unload();toast(T('pubg_exists'),'err');return;}
+    const rows=await sbI('users',{username:u,pubg_id:pid,mobile_number:mob,password:p,is_admin:false});
+    user=Array.isArray(rows)?rows[0]:rows;isAdmin=false;saveU();unload();
+    S('tut').classList.add('on');applyLang();
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+function saveU(){localStorage.setItem('hlu',JSON.stringify(user));}
+function showTut(){applyLang();S('tut').classList.add('on');}
+function closeTut(){S('tut').classList.remove('on');if(!S('pg-app').classList.contains('active'))enterApp();}
+function contactWA(){window.open(`https://wa.me/2${PHONE}`,'_blank');}
+function toggleWANotify(){
+  const cur=localStorage.getItem('wa_notify')||'on';
+  const next=cur==='on'?'off':'on';
+  localStorage.setItem('wa_notify',next);
+  updateWAToggle();
+}
+function updateWAToggle(){
+  const on=(localStorage.getItem('wa_notify')||'on')==='on';
+  const el=S('set-wa-notify-val');
+  if(el){el.textContent=on?'ON':'OFF';el.style.color=on?'var(--ok)':'var(--err)';}
+  const lbl=S('set-wa-notify-lbl');
+  if(lbl)lbl.textContent=lang==='ar'?'إشعار واتساب عند الطلب':'WA Notify on Order';
+}
+function doLogout(){
+  user=null;isAdmin=false;cart=[];selPay=null;ssBase64=null;ssMime='image/jpeg';
+  promoApplied=false;cancelOrderId=null;norefChecked=false;lastPendingCount=-1;
+  if(pollTimer)clearInterval(pollTimer);
+  if(userPollTimer)clearInterval(userPollTimer);
+  pollTimer=null;userPollTimer=null;
+  disconnectRealtime();
+  localStorage.removeItem('hlu');
+  gp('pg-welcome');
+}
+
+/* ── ENTER APP ── */
+function enterApp(){
+  gp('pg-app');
+  ST('u-nm',user.username);
+  ST('u-av',user.username[0].toUpperCase());
+  ST('set-un',user.username);
+  ST('set-pid',user.pubg_id||'—');
+  ST('set-mob',user.mobile_number||'—');
+  S('adm-badge').style.display=isAdmin?'inline-block':'none';
+  applyLang();
+  buildNav();
+  updateWAToggle();
+  if(isAdmin){
+    switchTab('admin');
+    reqNotifPerm();
+    connectRealtime();
+    if(pollTimer)clearInterval(pollTimer);
+    pollTimer=setInterval(loadAdmin,8000);
+  } else {
+    switchTab('dash');
+  }
+}
+
+/* ── BUILD NAV ── */
+function buildNav(){
+  const nav=S('bnav');
+  if(isAdmin){
+    nav.innerHTML=`
+      <button class="ni on" id="ni-admin" onclick="switchTab('admin')"><span class="nicon">📦</span><span>${lang==='ar'?'الطلبات':'Orders'}</span></button>
+      <button class="ni" id="ni-power" onclick="switchTab('power')"><span class="nicon">⚡</span><span>Power</span></button>`;
+  } else {
+    nav.innerHTML=`
+      <button class="ni" id="ni-dash" onclick="switchTab('dash')"><span class="nicon">🏠</span><span>${lang==='ar'?'الرئيسية':'Dashboard'}</span></button>
+      <button class="ni" id="ni-shop" onclick="switchTab('shop')"><span class="nicon">🛒</span><span>${lang==='ar'?'المتجر':'Shop'}</span></button>
+      <button class="ni" id="ni-orders" onclick="switchTab('orders')"><span class="nicon">📦</span><span>${lang==='ar'?'طلباتي':'Orders'}</span></button>
+      <button class="ni" id="ni-settings" onclick="switchTab('settings')"><span class="nicon">⚙️</span><span>${lang==='ar'?'الإعدادات':'Settings'}</span></button>`;
+    const ni=S('ni-'+curTab);if(ni)ni.classList.add('on');
+  }
+}
+
+/* ── SWITCH TAB ── */
+function switchTab(tab){
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(el=>el.classList.remove('on'));
+  curTab=tab;
+  const tabEl=S('tab-'+tab);if(tabEl)tabEl.classList.add('on');
+  const niEl=S('ni-'+tab);if(niEl)niEl.classList.add('on');
+  // Stop user order polling when leaving orders tab
+  if(userPollTimer){clearInterval(userPollTimer);userPollTimer=null;}
+  if(tab==='dash')renderDash();
+  else if(tab==='shop')renderShop();
+  else if(tab==='orders'){loadOrders();userPollTimer=setInterval(silentLoadOrders,15000);}
+  else if(tab==='admin')loadAdmin();
+  else if(tab==='power')loadPower();
+}
+
+/* ── CART ── */
+function cartUC(){return cart.reduce((s,i)=>s+BUNDLES[i].uc,0);}
+function cartPrice(){return cart.reduce((s,i)=>s+BUNDLES[i].price,0);}
+function updateCartBar(){
+  const bar=S('cart-bar');
+  if(cart.length>0){
+    ST('cart-uc-txt',cartUC().toLocaleString()+' UC');
+    const final=cartPriceAfterPromo();
+    S('cart-price-txt').innerHTML=promoApplied
+      ?`<span style="text-decoration:line-through;color:var(--text3);font-size:11px;">£${cartPrice().toLocaleString()}</span> <span style="color:var(--ok);">£${final.toLocaleString()} EGP</span>`
+      :`£${final.toLocaleString()} EGP`;
+    bar.classList.add('show');
+  } else {
+    bar.classList.remove('show');
+  }
+}
+
+/* ── DASHBOARD ── */
+function renderDash(){
+  S('bundle-grid').innerHTML=BUNDLES.map((b,i)=>{
+    const sel=cart.includes(i);
+    const desc=lang==='ar'?b.ar:b.en;
+    const discPrice=promoApplied?Math.round(b.price*(1-promoCfg.pct/100)):null;
+    const priceHtml=promoApplied
+      ?`<div class="bprice" style="text-decoration:line-through;color:var(--text3);font-size:12px;">£${b.price.toLocaleString()}</div>
+        <div class="bprice" style="color:var(--ok);">£${discPrice.toLocaleString()}</div>`
+      :`<div class="bprice">£${b.price.toLocaleString()}</div>`;
+    return `<div class="bcard${sel?' sel':''}" onclick="toggleCart(${i})" style="cursor:pointer;">
+      ${b.hot?`<div class="hot-tag">${lang==='ar'?'🔥 الأفضل':'🔥 HOT'}</div>`:''}
+      <div class="bchk">✓</div>
+      <div class="bcard-body">
+        <div class="buc">${b.uc.toLocaleString()}</div>
+        <div class="buc-lbl">UC</div>
+        ${priceHtml}
+        <div class="bprice-sub">EGP</div>
+        <div class="bdesc">${desc}</div>
+        <div class="bsel-btn">${sel?(lang==='ar'?'✓ تم الاختيار':'✓ Selected'):(lang==='ar'?'اختيار':'Select')}</div>
+      </div>
+    </div>`;
+  }).join('');
+  updateCartBar();
+}
+
+function toggleCart(i){
+  const idx=cart.indexOf(i);
+  if(idx>-1)cart.splice(idx,1); else cart.push(i);
+  renderDash();
+}
+
+/* ── SHOP ── */
+function renderShop(){
+  if(cart.length===0){
+    S('shop-empty').style.display='flex';S('shop-form').style.display='none';return;
+  }
+  S('shop-empty').style.display='none';S('shop-form').style.display='flex';
+  S('shop-items').innerHTML=cart.map(i=>{
+    const orig=BUNDLES[i].price;
+    const disc=promoApplied?Math.round(orig*(1-promoCfg.pct/100)):orig;
+    const priceStr=promoApplied
+      ?`<span style="text-decoration:line-through;color:var(--text3);font-size:11px;">£${orig.toLocaleString()}</span> <b style="color:var(--ok);">£${disc.toLocaleString()}</b> EGP`
+      :`£${orig.toLocaleString()} EGP`;
+    return `<div class="srow"><span class="slbl">${BUNDLES[i].uc.toLocaleString()} UC</span><span class="sval">${priceStr}</span></div>`;
+  }).join('');
+  ST('shop-tuc',cartUC().toLocaleString()+' UC');
+  const base=cartPrice(),final=cartPriceAfterPromo();
+  S('shop-tprice').innerHTML=promoApplied
+    ?`<span style="text-decoration:line-through;color:var(--text3);font-size:14px;">£${base.toLocaleString()}</span> <span style="color:var(--ok);">£${final.toLocaleString()} EGP</span>`
+    :`£${final.toLocaleString()} EGP`;
+  S('cf-pubg').value=user.pubg_id||'';
+  S('cf-mob').value=user.mobile_number||'';
+  updatePayBtns();
+}
+
+function setPay(m){
+  selPay=m;updatePayBtns();
+  S('payinst').style.display='block';
+  ST('pi-via',(lang==='ar'?'عبر ':'via ')+m+' — 01282675787');
+}
+function updatePayBtns(){
+  ['pb-v','pb-o','pb-e'].forEach(id=>S(id).classList.remove('on'));
+  if(selPay==='Vodafone Cash')S('pb-v').classList.add('on');
+  if(selPay==='Orange Cash')S('pb-o').classList.add('on');
+  if(selPay==='Etisalat Cash')S('pb-e').classList.add('on');
+}
+
+async function submitOrder(){
+  if(cart.length===0){toast(T('no_bundle'),'err');return;}
+  if(!selPay){toast(T('no_pay'),'err');return;}
+  if(!ssBase64){toast(T('no_ss'),'err');return;}
+  const pubg=S('cf-pubg').value.trim(),mob=S('cf-mob').value.trim();
+  if(!pubg||!mob){toast(T('fill'),'err');return;}
+  // Duplicate pending check
+  try{
+    const pending=await sbQ('orders',`user_id=eq.${user.id}&status=eq.pending&select=id&limit=1`);
+    if(pending&&pending.length){
+      showConfirm('⚠️',T('dup_ttl'),T('dup_msg'),T('dup_confirm'),()=>doSubmitOrder(pubg,mob));
+      return;
+    }
+  }catch(e){}
+  doSubmitOrder(pubg,mob);
+}
+
+async function doSubmitOrder(pubg,mob){
+  const note=S('cust-note').value.trim();
+  const orderNum=genNum();
+  const bundlesList=cart.map(i=>BUNDLES[i].uc.toLocaleString()+' UC').join(' + ');
+  const finalPrice=cartPriceAfterPromo();
+  load(T('submitting'));
+  try{
+    await sbI('orders',{
+      user_id:user.id,username:user.username,pubg_id:pubg,mobile_number:mob,
+      bundle_uc:cartUC(),bundle_price:finalPrice,
+      bundles_list:bundlesList,order_number:orderNum,
+      payment_method:selPay,screenshot_base64:ssBase64,mime_type:ssMime,
+      customer_note:note||null,promo_used:promoApplied?promoCfg.code:null,status:'pending'
+    });
+    unload();toast('✅ '+T('ord_ok'),'ok');
+    // Show WA notification toast with clickable link (popup blockers can't block user-clicked links)
+    if(localStorage.getItem('wa_notify')!=='off'){
+      const admMsg=encodeURIComponent(
+        `🔔 New HOLTZ Order!\n#${orderNum}\nUser: ${user.username}\nPUBG ID: ${pubg}\nMobile: ${mob}\nBundles: ${bundlesList}\nTotal: £${finalPrice} EGP${promoApplied?' (promo applied)':''}\nPayment: ${selPay}${note?'\nNote: '+note:''}`
+      );
+      const link=document.createElement('a');
+      link.href=`https://wa.me/2${PHONE}?text=${admMsg}`;
+      link.target='_blank';
+      link.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#25d366;color:#fff;font-weight:700;font-size:13px;padding:11px 20px;border-radius:24px;z-index:9999;text-decoration:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.4);font-family:Nunito,sans-serif;';
+      link.textContent='📲 '+(lang==='ar'?'إرسال للمالك عبر واتساب':'Notify Admin on WhatsApp');
+      document.body.appendChild(link);
+      setTimeout(()=>link.remove(),8000);
+    }
+    cart=[];selPay=null;ssBase64=null;ssMime='image/jpeg';promoApplied=false;
+    S('ss-prev').style.display='none';S('up-ph').style.display='block';
+    S('upzone').classList.remove('done');S('ss-inp').value='';
+    S('cust-note').value='';S('promo-inp').value='';S('promo-inp').disabled=false;
+    S('promo-msg').className='fmsg';S('payinst').style.display='none';
+    renderDash();switchTab('orders');
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+/* ── ORDERS ── */
+async function loadOrders(){
+  if(!user)return;
+  load(T('loading'));
+  try{
+    userOrders=await sbQ('orders',`user_id=eq.${user.id}&order=created_at.desc&select=*`);
+    unload();renderOrdersList();
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+function setFilter(f,btn){
+  curFilter=f;
+  document.querySelectorAll('.ftag').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderOrdersList();
+}
+
+function renderOrdersList(){
+  const list=curFilter==='all'?userOrders:userOrders.filter(o=>o.status===curFilter);
+  const el=S('orders-list');
+  if(!list||!list.length){el.innerHTML=`<div class="empty"><div class="empty-ico">📭</div><p>${T('no_ord')}</p></div>`;return;}
+  const SL={pending:T('pending'),received:T('received'),completed:T('completed'),cancelled:T('cancelled')};
+  el.innerHTML=list.map(o=>{
+    const d=new Date(o.created_at).toLocaleString(lang==='ar'?'ar-EG':'en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    const blist=o.bundles_list||(o.bundle_uc.toLocaleString()+' UC');
+    let acts='';
+    if(o.status==='pending'){
+      acts=`<button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="openCancelModal('${o.id}')">${T('cancel_ord')}</button>`;
+    } else if(o.status==='completed'){
+      acts=`<button class="btn btn-danger btn-sm" style="margin-top:8px;" onclick="reportIssue('${o.id}')">${T('report')}</button>`;
+    }
+    return `<div class="ocard">
+      <div class="ocard-top">
+        <div><div class="obund">${(o.bundle_uc||0).toLocaleString()} UC</div><div class="onum">#${o.order_number||'—'}</div></div>
+        <div class="badge b-${o.status}">${SL[o.status]||o.status}</div>
+      </div>
+      <div class="odet">📦 ${esc(blist)}</div>
+      <div class="odet">💰 £${(o.bundle_price||0).toLocaleString()} EGP${o.promo_used?' 🎉':''}</div>
+      <div class="odet">💳 ${esc(o.payment_method)}</div>
+      <div class="odet">🎮 ${esc(o.pubg_id)}</div>
+      <div class="odet">🕐 ${d}</div>
+      ${o.customer_note?`<div class="onote">📝 ${esc(o.customer_note)}</div>`:''}
+      ${acts}
+    </div>`;
+  }).join('');
+}
+
+function reportIssue(id){
+  const o=userOrders.find(x=>x.id===id);if(!o)return;
+  const blist=o.bundles_list||(o.bundle_uc+' UC');
+  const msg=encodeURIComponent(
+    (lang==='ar'?'⚠️ HOLTZ Store — إبلاغ عن مشكلة\n':'⚠️ HOLTZ Store — Report Issue\n')+
+    `Order: #${o.order_number||id.slice(0,8)}\n`+
+    `User: ${o.username}\n`+
+    `PUBG ID: ${o.pubg_id}\n`+
+    `Mobile: ${o.mobile_number}\n`+
+    `Bundles: ${blist}\n`+
+    `Amount: £${o.bundle_price} EGP\n`+
+    `Payment: ${o.payment_method}\n`+
+    `Date: ${new Date(o.created_at).toLocaleString()}\n`+
+    `Note: ${o.customer_note||'—'}\n\n`+
+    (lang==='ar'?'لم أستلم الـ UC. أرجو المراجعة.':'I did not receive the UC. Please check.')
+  );
+  window.open(`https://wa.me/2${PHONE}?text=${msg}`,'_blank');
+}
+
+/* ── ADMIN ── */
+// ── Realtime: Supabase v2 Phoenix protocol ──
+let _rtWs=null,_rtHeartbeat=null,_rtReconnectTimer=null,_rtRef=0;
+
+function connectRealtime(){
+  // Close any existing connection first
+  if(_rtWs){
+    try{_rtWs.onclose=null;_rtWs.close();}catch(e){}
+    _rtWs=null;
+  }
+  if(_rtReconnectTimer){clearTimeout(_rtReconnectTimer);_rtReconnectTimer=null;}
+  if(_rtHeartbeat){clearInterval(_rtHeartbeat);_rtHeartbeat=null;}
+
+  try{
+    // Supabase Realtime v2 — correct endpoint
+    const wsUrl=`${SB_URL.replace('https://','wss://')}/realtime/v1/websocket?apikey=${SB_KEY}&vsn=1.0.0`;
+    _rtWs=new WebSocket(wsUrl);
+
+    _rtWs.onopen=()=>{
+      ST('rt-status','🟡'); // connecting
+      // Join the orders channel — Supabase Realtime v2 correct format
+      _rtRef++;
+      _rtWs.send(JSON.stringify({
+        topic:'realtime:holtz-orders',
+        event:'phx_join',
+        payload:{
+          config:{
+            broadcast:{self:false},
+            presence:{key:''},
+            postgres_changes:[
+              {event:'INSERT',schema:'public',table:'orders'},
+              {event:'UPDATE',schema:'public',table:'orders'}
+            ]
+          },
+          access_token:SB_KEY
+        },
+        ref:String(_rtRef)
+      }));
+
+      // Heartbeat every 20s
+      _rtHeartbeat=setInterval(()=>{
+        if(_rtWs&&_rtWs.readyState===WebSocket.OPEN){
+          _rtRef++;
+          _rtWs.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(_rtRef)}));
+        }
+      },20000);
+    };
+
+    _rtWs.onmessage=(e)=>{
+      try{
+        const msg=JSON.parse(e.data);
+        // Connection confirmed
+        if(msg.event==='phx_reply'&&msg.payload?.status==='ok'){
+          ST('rt-status','🟢');
+          return;
+        }
+        // Supabase v2 realtime: changes come as event='postgres_changes'
+        // payload.data.type = INSERT | UPDATE | DELETE
+        const isChange=(
+          msg.event==='postgres_changes'||
+          msg.event==='INSERT'||msg.event==='UPDATE'||msg.event==='DELETE'
+        );
+        const dataType=msg.payload?.data?.type||msg.event;
+        if(isChange){
+          setTimeout(()=>loadAdmin(),300);
+        }
+      }catch(err){}
+    };
+
+    _rtWs.onerror=(err)=>{
+      ST('rt-status','🔴');
+    };
+
+    _rtWs.onclose=(ev)=>{
+      ST('rt-status','🔴');
+      if(_rtHeartbeat){clearInterval(_rtHeartbeat);_rtHeartbeat=null;}
+      // Always reconnect if still admin — exponential backoff up to 15s
+      if(isAdmin){
+        _rtReconnectTimer=setTimeout(()=>connectRealtime(),5000);
+      }
+    };
+  }catch(e){
+    ST('rt-status','⚡'); // WebSocket not supported
+  }
+}
+
+function disconnectRealtime(){
+  if(_rtHeartbeat){clearInterval(_rtHeartbeat);_rtHeartbeat=null;}
+  if(_rtReconnectTimer){clearTimeout(_rtReconnectTimer);_rtReconnectTimer=null;}
+  if(_rtWs){try{_rtWs.onclose=null;_rtWs.close();}catch(e){}}_rtWs=null;
+  ST('rt-status','');
+}
+
+async function loadAdmin(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/orders?order=created_at.desc&select=*`,{
+      headers:{
+        apikey:SB_KEY,
+        Authorization:`Bearer ${SB_KEY}`,
+        'Cache-Control':'no-cache, no-store, must-revalidate',
+        'Pragma':'no-cache',
+        'Expires':'0'
+      }
+    });
+    if(!r.ok)throw new Error(await r.text());
+    adminOrds=await r.json();
+    renderAdmin();
+    const p=adminOrds.filter(o=>o.status==='pending').length;
+    ST('pend-cnt',p>0?p+' '+(lang==='ar'?'معلق':'pending'):'');
+    if(p>lastPendingCount&&lastPendingCount>=0){
+      pushNotif('🔔 HOLTZ Store — New Order!',`You have ${p} pending order${p>1?'s':''}.`);
+    }
+    lastPendingCount=p;
+  }catch(e){toast(e.message,'err');}
+}
+
+function renderAdmin(){
+  const el=S('admin-list');
+  const q=(S('adm-search')?.value||'').trim().toLowerCase();
+  const filtered=q
+    ?adminOrds.filter(o=>
+        (o.username||'').toLowerCase().includes(q)||
+        (o.order_number||'').toLowerCase().includes(q)||
+        (o.pubg_id||'').includes(q))
+    :adminOrds;
+  if(!filtered||!filtered.length){
+    el.innerHTML=`<div class="empty"><div class="empty-ico">📭</div><p>${q?'No results found.':T('no_ord')}</p></div>`;return;
+  }
+  const SL={pending:T('pending'),received:T('received'),completed:T('completed'),cancelled:T('cancelled')};
+  el.innerHTML=filtered.map(o=>{
+    const d=new Date(o.created_at).toLocaleString(lang==='ar'?'ar-EG':'en-US');
+    const blist=o.bundles_list||(o.bundle_uc.toLocaleString()+' UC');
+    let acts='';
+    if(o.status==='pending'){
+      acts=`<button class="btn btn-outline btn-sm" onclick="markRcv('${o.id}')">${T('mark_rcv')}</button>
+            <button class="btn btn-ok btn-sm" onclick="markDone('${o.id}')">${T('mark_done')}</button>
+            <button class="btn btn-danger btn-sm" onclick="adminCancelOrder('${o.id}')">${T('adm_cancel')}</button>`;
+    } else if(o.status==='received'){
+      acts=`<button class="btn btn-ok btn-sm" onclick="markDone('${o.id}')">${T('mark_done')}</button>
+            <button class="btn btn-danger btn-sm" onclick="adminCancelOrder('${o.id}')">${T('adm_cancel')}</button>`;
+    }
+    const wamsg=encodeURIComponent(
+      `👋 ${lang==='ar'?'أهلاً':'Hi'} ${o.username}${lang==='ar'?'، هذا متجر HOLTZ.':', this is HOLTZ Store.'}\n`+
+      `${lang==='ar'?'طلبك':'Your order'} #${o.order_number||o.id.slice(0,8)} — ${blist} (£${o.bundle_price} EGP)\n`+
+      `${lang==='ar'?'الحالة:':'Status:'} ${SL[o.status]||o.status}`
+    );
+    return `<div class="acard${o.status==='pending'?' new-ord':''}">
+      <div class="acard-hd">
+        <div class="acard-hl">
+          <div class="obund">${(o.bundle_uc||0).toLocaleString()} UC</div>
+          <div style="font-size:11px;color:var(--gold);font-family:'Rajdhani',sans-serif;letter-spacing:.3px;">#${o.order_number||'—'}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:1px;">${d}</div>
+        </div>
+        <div class="badge b-${o.status}">${SL[o.status]||o.status}</div>
+      </div>
+      <div class="af">👤 <em>${lang==='ar'?'المستخدم':'User'}:</em> <b>${esc(o.username)}</b></div>
+      <div class="af">🎮 <em>PUBG ID:</em> <b>${esc(o.pubg_id)}</b></div>
+      <div class="af">📱 <em>${lang==='ar'?'موبايل':'Mobile'}:</em> <b>${esc(o.mobile_number)}</b></div>
+      <div class="af">📦 <em>${lang==='ar'?'الباقات':'Bundles'}:</em> <b>${esc(blist)}</b></div>
+      <div class="af">💰 <em>${lang==='ar'?'المبلغ':'Total'}:</em> <b>£${(o.bundle_price||0).toLocaleString()} EGP${o.promo_used?` <span style="color:var(--ok);font-size:11px;">🎉 promo</span>`:''}</b></div>
+      <div class="af">💳 <em>${lang==='ar'?'الدفع':'Payment'}:</em> <b>${esc(o.payment_method)}</b></div>
+      ${o.customer_note?`<div class="anote">📝 ${esc(o.customer_note)}</div>`:''}
+      ${o.screenshot_base64?`<img class="ass" src="data:${o.mime_type||'image/jpeg'};base64,${o.screenshot_base64}" onclick="openImg(this.src)" alt="ss">`:''}
+      <div class="aacts">
+        ${acts}
+        <a class="btn btn-wa btn-sm" href="https://wa.me/2${o.mobile_number}?text=${wamsg}" target="_blank">${T('wa_btn')}</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function markRcv(id){
+  load('...');
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/orders?id=eq.${id}`,{
+      method:'PATCH',
+      headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Content-Type':'application/json','Cache-Control':'no-cache'},
+      body:JSON.stringify({status:'received',updated_at:new Date().toISOString()})
+    });
+    unload();
+    if(!r.ok){toast('Error: '+await r.text(),'err');return;}
+    toast(T('mark_rcv')+' ✓','ok');
+    // Wait for DB to commit then force fresh load
+    setTimeout(loadAdmin,400);
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+async function markDone(id){
+  const o=adminOrds.find(x=>x.id===id);
+  load('...');
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/orders?id=eq.${id}`,{
+      method:'PATCH',
+      headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Content-Type':'application/json','Cache-Control':'no-cache'},
+      body:JSON.stringify({status:'completed',updated_at:new Date().toISOString()})
+    });
+    unload();
+    if(!r.ok){toast('Error: '+await r.text(),'err');return;}
+    toast(T('mark_done')+' ✓','ok');
+    if(o){
+      const url=`https://wa.me/2${o.mobile_number}?text=${encodeURIComponent(`✅ HOLTZ Store — Your UC is ready!\n#${o.order_number||id.slice(0,8)}\nBundles: ${o.bundles_list||o.bundle_uc+' UC'}\nPlease check your PUBG account now.`)}`;
+      showWALink(url);
+    }
+    setTimeout(loadAdmin,400);
+  }catch(e){unload();toast(e.message,'err');}
+}
+
+/* ══════════════════════════════════════
+   ⚡ POWER TAB
+══════════════════════════════════════ */
+let pwAllUsers=[];
+// Local price overrides — keyed by index, persisted in localStorage
+let pwPrices=JSON.parse(localStorage.getItem('hpx')||'null')||null;
+
+function loadPower(){
+  pwRenderPromo();
+  pwRenderBundles();
+  pwLoadUsers();
+  // Stats are lazy — user taps the button
+}
+
+/* ── PROMO ── */
+function pwRenderPromo(){
+  const tog=S('pw-promo-toggle');
+  if(tog)tog.classList.toggle('on',promoCfg.active);
+  ST('pw-promo-code',promoCfg.code||'—');
+  ST('pw-promo-pct',promoCfg.pct+'%');
+  const ci=S('pw-code-inp'),pi=S('pw-pct-inp');
+  if(ci)ci.value=promoCfg.code;
+  if(pi)pi.value=promoCfg.pct;
+  // refresh used count from DB
+  sbQ('orders',`promo_used=not.is.null&select=id`)
+    .then(r=>ST('pw-promo-used',(r&&r.length)||0))
+    .catch(()=>{});
+}
+function pwTogglePromo(){
+  promoCfg.active=!promoCfg.active;
+  savePromoCfg();
+  pwRenderPromo();
+  toast(promoCfg.active?'✅ Promo enabled':'❌ Promo disabled', promoCfg.active?'ok':'info');
+}
+async function pwSavePromo(){
+  const code=(S('pw-code-inp').value||'').trim().toUpperCase();
+  const pct=parseInt(S('pw-pct-inp').value)||promoCfg.pct;
+  if(!code){toast('Enter a code','err');return;}
+  if(pct<1||pct>80){toast('Discount must be 1–80%','err');return;}
+  promoCfg.code=code;promoCfg.pct=pct;
+  savePromoCfg();
+  pwRenderPromo();
+  toast('✅ Promo saved!','ok');
+}
+
+/* ── BUNDLE PRICES ── */
+function pwRenderBundles(){
+  const list=S('pw-bundle-list');
+  if(!list)return;
+  // Apply any saved overrides
+  if(pwPrices){pwPrices.forEach((p,i)=>{if(p&&BUNDLES[i])BUNDLES[i].price=p;});}
+  list.innerHTML=BUNDLES.map((b,i)=>`
+    <div class="pw-bundle-row">
+      <span class="pw-bundle-uc">${b.uc.toLocaleString()} UC</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span style="font-size:12px;color:var(--text3);">£</span>
+        <input class="pw-bundle-inp" id="pw-bp-${i}" type="number" value="${b.price}" min="1">
+        <span style="font-size:11px;color:var(--text3);">EGP</span>
+      </div>
+    </div>`).join('');
+}
+function pwSavePrices(){
+  const newPrices=BUNDLES.map((_,i)=>{
+    const v=parseInt(S('pw-bp-'+i)?.value)||BUNDLES[i].price;
+    BUNDLES[i].price=v;
+    return v;
+  });
+  pwPrices=newPrices;
+  localStorage.setItem('hpx',JSON.stringify(newPrices));
+  renderDash();
+  toast('✅ Prices saved and applied!','ok');
+}
+
+/* ── 1. IMAGE COMPRESSION ── */
+function onSS(inp){
+  const file=inp.files[0];if(!file)return;
+  ssMime='image/jpeg'; // always compress to jpeg
+  const img=new Image();
+  const url=URL.createObjectURL(file);
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    const MAX=900;
+    let w=img.width,h=img.height;
+    if(w>MAX||h>MAX){
+      if(w>h){h=Math.round(h*MAX/w);w=MAX;}
+      else{w=Math.round(w*MAX/h);h=MAX;}
+    }
+    const canvas=document.createElement('canvas');
+    canvas.width=w;canvas.height=h;
+    canvas.getContext('2d').drawImage(img,0,0,w,h);
+    const dataUrl=canvas.toDataURL('image/jpeg',0.82);
+    ssBase64=dataUrl.split(',')[1];
+    const pv=S('ss-prev');pv.src=dataUrl;pv.style.display='block';
+    S('up-ph').style.display='none';S('upzone').classList.add('done');
+    // Show compression info
+    const origKB=Math.round(file.size/1024);
+    const newKB=Math.round(ssBase64.length*0.75/1024);
+    if(origKB>200)toast(`📷 Compressed: ${origKB}KB → ${newKB}KB`,'ok');
+  };
+  img.onerror=()=>{
+    // fallback to original if canvas fails
+    ssMime=file.type||'image/jpeg';
+    const rd=new FileReader();
+    rd.onload=e=>{
+      ssBase64=e.target.result.split(',')[1];
+      const pv=S('ss-prev');pv.src=e.target.result;pv.style.display='block';
+      S('up-ph').style.display='none';S('upzone').classList.add('done');
+    };
+    rd.readAsDataURL(file);
+  };
+  img.src=url;
+}
+
+/* ── 8. SHOW PASSWORDS IN POWER TAB ── */
+async function pwLoadUsers(){
+  const el=S('pw-user-list');
+  if(el)el.innerHTML=`<div class="empty" style="padding:16px;"><div class="empty-ico" style="font-size:28px;opacity:.4;">👤</div><p style="font-size:12px;">Loading...</p></div>`;
+  try{
+    pwAllUsers=await sbQ('users','order=created_at.desc&select=*');
+    pwFilterUsers();
+  }catch(e){toast(e.message,'err');}
+}
+function pwFilterUsers(){
+  const q=(S('pw-user-search')?.value||'').trim().toLowerCase();
+  const list=q?pwAllUsers.filter(u=>u.username.toLowerCase().includes(q)||u.pubg_id.includes(q)):pwAllUsers;
+  const el=S('pw-user-list');
+  if(!el)return;
+  if(!list.length){el.innerHTML=`<div class="empty" style="padding:14px;"><p style="font-size:12px;">No users found.</p></div>`;return;}
+  el.innerHTML=list.map((u)=>{
+    return `<div class="pw-user-row">
+      <div class="pw-user-top">
+        <span class="pw-user-name">@${esc(u.username)}</span>
+        <span style="font-size:11px;color:var(--text3);">${new Date(u.created_at).toLocaleDateString()}</span>
+      </div>
+      <div class="pw-user-det">🎮 <b>${esc(u.pubg_id)}</b> &nbsp;|&nbsp; 📱 ${esc(u.mobile_number)}</div>
+      <div class="pw-user-det" style="margin-top:3px;">
+        🔑 <span style="color:var(--text3);font-size:11px;" id="pw-pass-${u.id}">••••••</span>
+        &nbsp;<button class="btn btn-ghost btn-sm" style="padding:3px 8px;font-size:11px;" ontouchend="void(0)" onclick="pwTogglePass('${u.id}','${esc(u.password||'')}')">👁</button>
+      </div>
+      <div class="pw-user-acts">
+        <button class="btn btn-ghost btn-sm" ontouchend="void(0)" onclick="pwViewUserOrders('${u.id}','${esc(u.username)}')">📦 Orders</button>
+        <button class="btn btn-ghost btn-sm" ontouchend="void(0)" onclick="pwEditUser('${u.id}','${esc(u.username)}','${esc(u.pubg_id)}','${esc(u.mobile_number)}')">✏️ Edit</button>
+        <button class="btn btn-ghost btn-sm" ontouchend="void(0)" onclick="pwResetPw('${u.id}','${esc(u.username)}')">🔑 PW</button>
+        <button class="btn btn-ghost btn-sm" ontouchend="void(0)" onclick="pwResetPromoUsage('${u.id}','${esc(u.username)}')">🎟️ Promo</button>
+        <button class="btn btn-danger btn-sm" ontouchend="void(0)" onclick="pwDeleteUser('${u.id}','${esc(u.username)}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function pwTogglePass(uid,pass){
+  const el=S('pw-pass-'+uid);
+  if(!el)return;
+  el.textContent=el.textContent==='••••••'?pass:'••••••';
+}
+
+/* ── 6. EXPORT CSV ── */
+async function pwExportCSV(){
+  load('Exporting...');
+  try{
+    const orders=await sbQ('orders','order=created_at.desc&select=order_number,username,pubg_id,mobile_number,bundle_uc,bundle_price,bundles_list,payment_method,status,promo_used,customer_note,created_at');
+    const cols=['order_number','username','pubg_id','mobile_number','bundle_uc','bundle_price','bundles_list','payment_method','status','promo_used','customer_note','created_at'];
+    const header=cols.join(',');
+    const rows=orders.map(o=>cols.map(c=>{
+      const v=String(o[c]??'').replace(/"/g,'""');
+      return v.includes(',')||v.includes('"')||v.includes('\n')?`"${v}"`:v;
+    }).join(','));
+    const csv=[header,...rows].join('\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=`holtz-orders-${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);a.click();a.remove();
+    URL.revokeObjectURL(url);
+    unload();toast(`✅ Exported ${orders.length} orders`,'ok');
+  }catch(e){unload();toast(e.message,'err');}
+}
+async function pwViewUserOrders(uid,uname){
+  load('Loading...');
+  try{
+    const ords=await sbQ('orders',`user_id=eq.${uid}&order=created_at.desc&select=*`);
+    unload();
+    if(!ords||!ords.length){toast(`No orders for @${uname}`,'info');return;}
+    const SL={pending:'⏳ Pending',received:'📬 Received',completed:'✅ Done',cancelled:'❌ Cancelled'};
+    const rows=ords.map(o=>`
+      <div style="background:var(--bg3);border-radius:8px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span style="font-family:Rajdhani,sans-serif;font-size:15px;font-weight:700;color:var(--gold);">${(o.bundle_uc||0).toLocaleString()} UC</span>
+          <span style="font-size:11px;font-weight:700;">${SL[o.status]||o.status}</span>
+        </div>
+        <div style="font-size:11px;color:var(--text2);">#${o.order_number||'—'} &nbsp;·&nbsp; £${o.bundle_price||0} EGP &nbsp;·&nbsp; ${o.payment_method||'—'}</div>
+        ${o.promo_used?`<div style="font-size:10px;color:var(--ok);margin-top:2px;">🎟️ Promo used: ${esc(o.promo_used)}</div>`:''}
+      </div>`).join('');
+    const html=`<div style="max-height:50vh;overflow-y:auto;">${rows}</div>`;
+    showConfirm('📦',`@${uname} — ${ords.length} order${ords.length>1?'s':''}`,html,'Close',()=>{});
+  }catch(e){unload();toast(e.message,'err');}
+}
+function pwEditUser(uid,uname,pubgId,mobile){
+  const html=`
+    <div style="margin-top:8px;">
+      <div class="pw-mini-lbl" style="margin-bottom:4px;">PUBG ID</div>
+      <input class="fi" id="pw-edit-pubg" type="text" value="${pubgId}" style="font-size:13px;margin-bottom:10px;">
+      <div class="pw-mini-lbl" style="margin-bottom:4px;">MOBILE NUMBER</div>
+      <input class="fi" id="pw-edit-mob" type="tel" value="${mobile}" style="font-size:13px;">
+    </div>`;
+  showConfirm('✏️',`Edit @${uname}`,html,'💾 Save',async()=>{
+    const newPubg=(S('pw-edit-pubg')?.value||'').trim();
+    const newMob=(S('pw-edit-mob')?.value||'').trim();
+    if(!newPubg||!newMob){toast('Fill all fields','err');return;}
+    load('...');
+    try{
+      await sbU('users',`id=eq.${uid}`,{pubg_id:newPubg,mobile_number:newMob});
+      unload();toast(`✅ @${uname} updated`,'ok');pwLoadUsers();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+  setTimeout(()=>{const inp=S('pw-edit-pubg');if(inp)inp.focus();},100);
+}
+
+async function pwResetPromoUsage(uid,uname){
+  showConfirm('🎟️',`Reset Promo for @${uname}?`,`Clears all promo usage for this user so they can use the promo code again.`,'✅ Reset',async()=>{
+    load('...');
+    try{
+      // Use neq.null which is valid PostgREST filter for PATCH
+      const r=await fetch(`${SB_URL}/rest/v1/orders?user_id=eq.${uid}&promo_used=neq.null`,{
+        method:'PATCH',headers:SBH,body:JSON.stringify({promo_used:null})
+      });
+      if(!r.ok)throw new Error(await r.text());
+      unload();toast(`✅ Promo reset for @${uname}`,'ok');pwRenderPromo();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+}
+
+function pwResetPw(uid,uname){
+  // Show inline input in confirm dialog
+  const html=`<div style="margin-top:6px;"><input class="fi" id="pw-reset-inp" type="text" placeholder="New password (min 6 chars)" style="font-size:14px;"></div>`;
+  showConfirm('🔑',`Reset @${uname} Password`,html,'🔑 Reset',async()=>{
+    const newPw=(S('pw-reset-inp')?.value||'').trim();
+    if(!newPw||newPw.length<6){toast('Password must be at least 6 characters','err');return;}
+    load('...');
+    try{
+      await sbU('users',`id=eq.${uid}`,{password:newPw});
+      unload();toast(`✅ Password reset for @${uname}`,'ok');
+    }catch(e){unload();toast(e.message,'err');}
+  });
+  // Focus input after dialog opens
+  setTimeout(()=>{const inp=S('pw-reset-inp');if(inp)inp.focus();},100);
+}
+function pwDeleteUser(uid,uname){
+  showConfirm('🗑️',`Delete @${uname}?`,`This will permanently delete this account. Their orders will remain. This cannot be undone.`,'🗑️ Delete',async()=>{
+    load('...');
+    try{
+      await sbD('users',`id=eq.${uid}`);
+      unload();toast(`✅ @${uname} deleted`,'ok');
+      pwLoadUsers();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+}
+
+/* ── DANGER ZONE ── */
+function pwClearCompleted(){
+  showConfirm('🗑️','Delete Completed Orders?','All completed orders will be permanently deleted. This cannot be undone.','🗑️ Delete',async()=>{
+    load('Deleting...');
+    try{
+      const r=await fetch(`${SB_URL}/rest/v1/orders?status=eq.completed`,{method:'DELETE',headers:SBH_DEL});
+      if(!r.ok)throw new Error(await r.text());
+      unload();toast('✅ Completed orders deleted','ok');loadAdmin();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+}
+function pwClearCancelled(){
+  showConfirm('🗑️','Delete Cancelled Orders?','All cancelled orders will be permanently deleted.','🗑️ Delete',async()=>{
+    load('Deleting...');
+    try{
+      const r=await fetch(`${SB_URL}/rest/v1/orders?status=eq.cancelled`,{method:'DELETE',headers:SBH_DEL});
+      if(!r.ok)throw new Error(await r.text());
+      unload();toast('✅ Cancelled orders deleted','ok');loadAdmin();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+}
+function pwClearAllOrders(){
+  showConfirm('💣','DELETE ALL ORDERS?','⚠️ This will wipe EVERY order from the database. Absolutely cannot be undone.','💣 Yes, Delete All',async()=>{
+    load('Deleting...');
+    try{
+      // PostgREST requires at least one filter — id=neq.00000000-0000-0000-0000-000000000000 matches all real UUIDs
+      const r=await fetch(`${SB_URL}/rest/v1/orders?id=not.is.null`,{method:'DELETE',headers:SBH_DEL});
+      if(!r.ok)throw new Error(await r.text());
+      unload();toast('💣 All orders deleted','info');loadAdmin();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+}
+
+function pwDeleteAllUsers(){
+  showConfirm('👥💣','DELETE ALL USERS?','⚠️ This will delete EVERY user account. They will not be able to login. Orders stay. Cannot be undone.','💣 Yes, Delete All',async()=>{
+    load('Deleting...');
+    try{
+      const r=await fetch(`${SB_URL}/rest/v1/users?id=not.is.null`,{method:'DELETE',headers:SBH_DEL});
+      if(!r.ok)throw new Error(await r.text());
+      unload();toast('💣 All users deleted','info');pwLoadUsers();
+    }catch(e){unload();toast(e.message,'err');}
+  });
+}
+
+/* ── STATS ── */
+async function pwLoadStats(){
+  const el=S('pw-stats-list');
+  if(el)el.innerHTML=`<div class="empty" style="padding:12px;"><p style="font-size:12px;">Loading...</p></div>`;
+  try{
+    const [allOrds,allUsers]=await Promise.all([
+      sbQ('orders','select=status,bundle_price,bundle_uc,promo_used,created_at'),
+      sbQ('users','select=id,created_at')
+    ]);
+    const total=allOrds.length;
+    const pending=allOrds.filter(o=>o.status==='pending').length;
+    const completed=allOrds.filter(o=>o.status==='completed').length;
+    const cancelled=allOrds.filter(o=>o.status==='cancelled').length;
+    const revenue=allOrds.filter(o=>o.status==='completed').reduce((s,o)=>s+(o.bundle_price||0),0);
+    const totalUC=allOrds.filter(o=>o.status==='completed').reduce((s,o)=>s+(o.bundle_uc||0),0);
+    const promoUsed=allOrds.filter(o=>o.promo_used).length;
+    const users=allUsers.length;
+    const rows=[
+      ['👥 Total Users',users],
+      ['📦 Total Orders',total],
+      ['⏳ Pending',pending],
+      ['✅ Completed',completed],
+      ['❌ Cancelled',cancelled],
+      ['💰 Total Revenue','£'+revenue.toLocaleString()+' EGP'],
+      ['🎮 UC Sold',totalUC.toLocaleString()+' UC'],
+      ['🎟️ Promo Uses',promoUsed],
+    ];
+    el.innerHTML=rows.map(([l,v])=>`<div class="pw-stat-row"><span class="pw-stat-lbl">${l}</span><span class="pw-stat-num">${v}</span></div>`).join('');
+  }catch(e){toast(e.message,'err');}
+}
+
+/* ══════════════════════════════════════
+   💻 SQL TERMINAL
+══════════════════════════════════════ */
+const SETUP_SQL=`-- ═══════════════════════════════════════════
+-- HOLTZ STORE — Run this in Supabase SQL Editor
+-- Fixes: terminal errors, DELETE, permissions, realtime
+-- ═══════════════════════════════════════════
+
+-- 1. Drop old version first
+DROP FUNCTION IF EXISTS holtz_sql(text);
+
+-- 2. Create improved function that handles all SQL types
+CREATE OR REPLACE FUNCTION holtz_sql(query text)
+RETURNS json LANGUAGE plpgsql SECURITY DEFINER AS $$
+DECLARE
+  result json;
+  stmt   text;
+  rc     integer;
+BEGIN
+  stmt := upper(trim(regexp_replace(trim(query), '\\s+', ' ', 'g')));
+  stmt := split_part(stmt, ' ', 1);
+
+  -- SELECT / WITH / SHOW / EXPLAIN → return rows
+  IF stmt IN ('SELECT','WITH','SHOW','EXPLAIN','TABLE') THEN
+    BEGIN
+      EXECUTE 'SELECT json_agg(r) FROM (' || query || ') r' INTO result;
+      RETURN COALESCE(result, '[]'::json);
+    EXCEPTION WHEN OTHERS THEN
+      RETURN json_build_object('error', SQLERRM, 'hint', SQLERRM);
+    END;
+  END IF;
+
+  -- RETURNING clause → return rows
+  IF upper(query) LIKE '%RETURNING%' THEN
+    BEGIN
+      EXECUTE 'SELECT json_agg(r) FROM (' || query || ') r' INTO result;
+      RETURN COALESCE(result, '[]'::json);
+    EXCEPTION WHEN OTHERS THEN
+      RETURN json_build_object('error', SQLERRM);
+    END;
+  END IF;
+
+  -- All other statements (INSERT, UPDATE, DELETE, TRUNCATE, ALTER, GRANT, etc.)
+  BEGIN
+    EXECUTE query;
+    GET DIAGNOSTICS rc = ROW_COUNT;
+    RETURN json_build_object('ok', true, 'msg', 'Done — rows affected: ' || rc);
+  EXCEPTION WHEN OTHERS THEN
+    RETURN json_build_object('error', SQLERRM);
+  END;
+END;
+$$;
+
+-- 3. Grant permissions
+GRANT EXECUTE ON FUNCTION holtz_sql(text) TO anon, authenticated, service_role;
+GRANT ALL PRIVILEGES ON TABLE orders TO anon, authenticated, service_role;
+GRANT ALL PRIVILEGES ON TABLE users TO anon, authenticated, service_role;
+
+-- 4. Disable RLS
+ALTER TABLE orders DISABLE ROW LEVEL SECURITY;
+ALTER TABLE users DISABLE ROW LEVEL SECURITY;
+
+-- 5. Enable realtime (safe — won't error if already added)
+DO $$
+BEGIN
+  BEGIN
+    ALTER PUBLICATION supabase_realtime ADD TABLE orders;
+  EXCEPTION WHEN duplicate_object THEN NULL; END;
+  BEGIN
+    ALTER PUBLICATION supabase_realtime ADD TABLE users;
+  EXCEPTION WHEN duplicate_object THEN NULL; END;
+END $$;`;
+
+function termLog(text,cls='term-line-info'){
+  const out=S('term-output');if(!out)return;
+  const d=document.createElement('div');d.className=cls;d.textContent=text;
+  out.appendChild(d);out.scrollTop=out.scrollHeight;
+}
+function termClear(){
+  const out=S('term-output');
+  if(out)out.innerHTML='<div class="term-line-info">-- Terminal cleared</div>';
+}
+function termSet(sql){
+  const inp=S('term-inp');if(inp){inp.value=sql;inp.focus();}
+}
+function termCopySetup(){
+  // Try clipboard API first (works in browser), fallback for WebView
+  const doCopy=()=>{
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+      navigator.clipboard.writeText(SETUP_SQL)
+        .then(()=>toast('📋 Copied! Paste in Supabase SQL Editor','ok'))
+        .catch(()=>showSQLModal());
+    } else {
+      showSQLModal();
+    }
+  };
+  doCopy();
+}
+function showSQLModal(){
+  const overlay=document.createElement('div');
+  overlay.id='sql-modal-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:99999;display:flex;flex-direction:column;padding:14px;gap:10px;';
+  overlay.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-family:Rajdhani,sans-serif;font-size:17px;font-weight:700;color:#a855f7;">📋 Setup SQL</span>
+      <button onclick="document.getElementById('sql-modal-overlay').remove()" style="background:#181824;border:1px solid rgba(255,255,255,.15);color:#f0eeff;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:Nunito,sans-serif;">✕ Close</button>
+    </div>
+    <div style="font-size:12px;color:#9090b8;line-height:1.5;">Tap the textarea → long-press → Select All → Copy. Then open Supabase SQL Editor and paste.</div>
+    <textarea id="sql-modal-ta" style="flex:1;background:#0a0a12;color:#a78bfa;font-family:monospace;font-size:11px;border:1px solid rgba(168,85,247,.35);border-radius:8px;padding:10px;resize:none;outline:none;line-height:1.6;" readonly>${SETUP_SQL}</textarea>
+    <button onclick="
+      const ta=document.getElementById('sql-modal-ta');
+      ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+      try{
+        const ok=document.execCommand('copy');
+        this.textContent=ok?'✅ Copied!':'Long-press textarea to copy';
+        setTimeout(()=>{this.textContent='📋 Tap to Select All & Copy';},2500);
+      }catch(e){this.textContent='Long-press textarea → Select All';}
+    " style="background:linear-gradient(90deg,#a855f7,#7c3aed);color:#fff;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;font-family:Nunito,sans-serif;flex-shrink:0;">📋 Tap to Select All & Copy</button>
+  `;
+  document.body.appendChild(overlay);
+  setTimeout(()=>{
+    const ta=document.getElementById('sql-modal-ta');
+    if(ta){ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);}
+  },150);
+}
+
+function termRenderResult(data){
+  if(!data||!Array.isArray(data)||!data.length)return'(0 rows)';
+  const skip=['screenshot_base64'];
+  const keys=Object.keys(data[0]).filter(k=>!skip.includes(k)).slice(0,8);
+  const w=keys.map(k=>Math.min(22,Math.max(k.length,...data.slice(0,50).map(r=>String(r[k]??'').length))));
+  const pad=(s,n)=>String(s??'').slice(0,n).padEnd(n);
+  const hdr=keys.map((k,i)=>pad(k,w[i])).join(' | ');
+  const sep=w.map(n=>'-'.repeat(n)).join('-+-');
+  const rows=data.slice(0,100).map(r=>keys.map((k,i)=>pad(r[k],w[i])).join(' | '));
+  const trailer=data.length>100?[`... and ${data.length-100} more rows`]:[];
+  return[hdr,sep,...rows,...trailer].join('\n');
+}
+
+async function termRun(){
+  const inp=S('term-inp');
+  const raw=(inp?.value||'').trim();
+  if(!raw)return;
+
+  // Split by semicolons, strip comments
+  const stmts=raw.split(';').map(s=>s.replace(/--[^\n]*/g,'').trim()).filter(Boolean);
+  if(!stmts.length)return;
+
+  for(let sql of stmts){
+    // Fix: PostgREST blocks DELETE without WHERE — rewrite to TRUNCATE
+    // e.g. "DELETE FROM orders" → "TRUNCATE TABLE orders RESTART IDENTITY CASCADE"
+    const bareDelete=sql.match(/^DELETE\s+FROM\s+(\w+)\s*$/i);
+    if(bareDelete){
+      sql=`TRUNCATE TABLE ${bareDelete[1]} RESTART IDENTITY CASCADE`;
+      termLog('→ Rewritten to: '+sql,'term-line-info');
+    }
+
+    termLog(sql.length>90?sql.slice(0,87)+'...':sql,'term-line-cmd');
+    try{
+      const resp=await fetch(`${SB_URL}/rest/v1/rpc/holtz_sql`,{
+        method:'POST',
+        headers:{
+          apikey:SB_KEY,
+          Authorization:`Bearer ${SB_KEY}`,
+          'Content-Type':'application/json',
+          'Cache-Control':'no-cache'
+        },
+        body:JSON.stringify({query:sql})
+      });
+      const txt=await resp.text();
+      let result;
+      try{result=JSON.parse(txt);}catch{result={error:txt};}
+
+      if(!resp.ok){
+        if(resp.status===404||txt.includes('holtz_sql')){
+          termLog('⚠️ Setup function not found — copy and run the Setup SQL in Supabase SQL Editor first.','term-line-err');
+        } else {
+          termLog('HTTP '+resp.status+': '+txt.slice(0,200),'term-line-err');
+        }
+        continue;
+      }
+
+      // result is an array (SELECT)
+      if(Array.isArray(result)){
+        termLog(`✓ ${result.length} row${result.length!==1?'s':''}:`,'term-line-ok');
+        if(result.length>0){
+          const table=termRenderResult(result);
+          const d=document.createElement('div');
+          d.className='term-line-row';d.textContent=table;
+          S('term-output').appendChild(d);
+          S('term-output').scrollTop=S('term-output').scrollHeight;
+        }
+      } else if(result&&result.error){
+        // Surface the actual Postgres error message clearly
+        termLog('Error: '+result.error,'term-line-err');
+      } else if(result&&result.ok){
+        termLog('✓ '+result.msg,'term-line-ok');
+        // Refresh UI after writes
+        const up=sql.toUpperCase();
+        if(up.includes('DELETE')||up.includes('UPDATE')||up.includes('INSERT')||up.includes('TRUNCATE')){
+          setTimeout(()=>{
+            loadAdmin();
+            if(up.includes('USER'))pwLoadUsers();
+          },300);
+        }
+      } else if(result===null||result===''){
+        termLog('✓ Done (0 rows affected)','term-line-ok');
+      } else {
+        termLog('✓ '+JSON.stringify(result).slice(0,200),'term-line-ok');
+      }
+    }catch(e){
+      termLog('Network error: '+e.message,'term-line-err');
+    }
+  }
+}
+/* ── INIT ── */
+function init(){
+  applyLang();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible'&&user){
+      if(isAdmin){loadAdmin();connectRealtime();}
+      else if(curTab==='orders')silentLoadOrders();
+    }
+  });
+  window.addEventListener('focus',()=>{
+    if(user){
+      if(isAdmin){loadAdmin();connectRealtime();}
+      else if(curTab==='orders')silentLoadOrders();
+    }
+  });
+  const s=localStorage.getItem('hlu');
+  if(s){
+    try{user=JSON.parse(s);isAdmin=!!user.is_admin;enterApp();return;}
+    catch(e){localStorage.removeItem('hlu');}
+  }
+  gp('pg-welcome');
+}
+window.addEventListener('load',init);
+</script>
+</body>
+</html>
